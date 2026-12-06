@@ -1,0 +1,393 @@
+== fetch
+    7969  https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt
+  ! https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_Sub.txt: HTTP Error 404: Not Found
+  ! https://raw.githubusercontent.com/ebrasha/free-v2ray-public-list/main/all_extracted_configs.txt: HTTP Error 404: Not Found
+    3765  https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/base64/all_sub.txt
+     188  https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/filtered/subs/hysteria2.txt
+   18485  https://raw.githubusercontent.com/Leon406/SubCrawler/main/sub/share/vless
+     336  https://raw.githubusercontent.com/Leon406/SubCrawler/main/sub/share/v2
+      54  https://raw.githubusercontent.com/Leon406/SubCrawler/main/sub/share/tr
+       8  https://raw.githubusercontent.com/Leon406/SubCrawler/main/sub/share/hysteria2
+      61  https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/airport_sub_merge.txt
+     315  https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list_raw.txt
+      90  https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_RAW.txt
+     402  https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt
+      20  https://raw.githubusercontent.com/Pawdroid/Free-servers/main/static/sub_en
+      18  https://raw.githubusercontent.com/aiboboxx/v2rayfree/main/sub
+     124  https://raw.githubusercontent.com/mfuu/v2ray/master/sub
+       4  https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/main/Countries/Philippines.txt
+      32  https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/main/Countries/India.txt
+  ! https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/main/Countries/Tr.txt: HTTP Error 404: Not Found
+       1  https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/main/Countries/Argentina.txt
+      40  https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/main/Countries/Kazakhstan.txt
+       9  https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/main/configs/Philippines.txt
+      65  https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/main/configs/India.txt
+     187  https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/main/configs/Turkey.txt
+      36  https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/main/configs/Kazakhstan.txt
+       3  https://raw.githubusercontent.com/Danialsamadi/v2go/main/Splitted-By-Country/IN.txt
+       0  https://raw.githubusercontent.com/Danialsamadi/v2go/main/Splitted-By-Country/TR.txt
+       4  https://raw.githubusercontent.com/Danialsamadi/v2go/main/Splitted-By-Country/KZ.txt
+       1  https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/splitted-by-country/India.txt
+  ! https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/splitted-by-country/Turkey.txt: HTTP Error 404: Not Found
+  ! https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/splitted-by-country/Kazakhstan.txt: HTTP Error 404: Not Found
+    4336  https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge_yaml.yml
+     201  https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity.yml
+     359  https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml
+     274  https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.meta.yml
+  ! https://raw.githubusercontent.com/ebrasha/free-v2ray-public-list/main/separated-protocols/tuic_configs.txt: HTTP Error 404: Not Found
+     239  https://raw.githubusercontent.com/Leon406/SubCrawler/main/sub/share/ss
+   35006  https://raw.githubusercontent.com/10ium/V2ray-Config/main/All_Configs_Sub.txt
+   11093  https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/main/all_configs.txt
+   31160  https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/main/configs/ShadowSocks.txt
+   13522  https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/main/configs/Vmess.txt
+   13598  https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/main/configs/Vless.txt
+    4796  https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/main/configs/Trojan.txt
+     803  https://raw.githubusercontent.com/Danialsamadi/v2go/main/AllConfigsSub.txt
+     372  https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/Best-Results/sub.txt
+     370  https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/Best-Results/clash.yaml
+   15045  https://raw.githubusercontent.com/Firmfox/Proxify/main/v2ray_configs/separated_by_protocol/mixed.txt
+    1299  https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector_Py/main/sub/Mix/mix.txt
+     284  https://raw.githubusercontent.com/V2RayRoot/V2RayConfig/main/Config/shadowsocks.txt
+     246  https://raw.githubusercontent.com/V2RayRoot/V2RayConfig/main/Config/vless.txt
+     765  https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/all.txt
+     435  https://raw.githubusercontent.com/Mosifree/-FREE2CONFIG/main/Clash_SS
+     155  https://raw.githubusercontent.com/Mosifree/-FREE2CONFIG/main/Clash_Vmess
+     209  https://raw.githubusercontent.com/Mosifree/-FREE2CONFIG/main/Clash_Reality
+     238  https://raw.githubusercontent.com/Mosifree/-FREE2CONFIG/main/Clash_T%2CH
+      18  https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/working/countries/Cambodia.txt
+       3  https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/working/countries/Bhutan.txt
+      66  https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/working/countries/Macao%20SAR%20China.txt
+     660  https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/working/countries/Philippines.txt
+    6043  https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/all/data.txt
+      22  https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/PH/data.txt
+      47  https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/KH/data.txt
+  ! https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/MO/data.txt: HTTP Error 404: Not Found
+      59  https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/IN/data.txt
+      45  https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/TR/data.txt
+       7  https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/AR/data.txt
+      17  https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/KZ/data.txt
+      22  https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub
+      10  https://raw.githubusercontent.com/vxiaov/free_proxies/main/links.txt
+  ! https://raw.githubusercontent.com/mfuu/v2ray/master/clash.yaml: HTTP Error 404: Not Found
+     547  https://raw.githubusercontent.com/w1770946466/Auto_proxy/main/Long_term_subscription_num
+     584  https://raw.githubusercontent.com/youfoundamin/V2rayCollector/main/mixed_iran.txt
+  ! https://raw.githubusercontent.com/mheidariof/tvc/main/sub.txt: HTTP Error 404: Not Found
+    3221  https://raw.githubusercontent.com/Surfboardv2ray/Proxy-sorter/main/submerge/converted.txt
+     152  https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt
+    6043  https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/socks5/data.txt
+       6  https://raw.githubusercontent.com/roosterkid/openproxylist/main/SOCKS5_RAW.txt
+    1135  https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt
+    4559  https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/http/data.txt
+     133  https://raw.githubusercontent.com/roosterkid/openproxylist/main/HTTPS_RAW.txt
+    1708  https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks5.txt
+      21  https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/socks5.txt
+    2004  https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt
+     528  https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/http.txt
+     317  https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&proxy_format=ipport&format=text&protocol=socks5
+     592  https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&proxy_format=ipport&format=text&protocol=http
+    6043  https://raw.githubusercontent.com/hookzof/socks5_list/master/proxy.txt
+   28396  https://raw.githubusercontent.com/ErcinDedeoglu/proxies/main/proxies/socks5.txt
+   65376  https://raw.githubusercontent.com/ErcinDedeoglu/proxies/main/proxies/http.txt
+   23129  https://raw.githubusercontent.com/zevtyardt/proxy-list/main/socks5.txt
+   64226  https://raw.githubusercontent.com/zevtyardt/proxy-list/main/http.txt
+      50  https://www.freeproxy.world/
+       0  https://free.geonix.com/en/
+       5  https://www.proxynova.com/proxy-server-list/
+      67  https://proxydb.net/
+       3  https://spys.one/en/socks-proxy-list/
+       6  https://spys.one/en/http-proxy-list/
+      98  http://www.vpngate.net/api/iphone/ (OpenVPN)
+      52  Cloudflare WARP (WireGuard)
+== 160247 unique proxy nodes, 98 OpenVPN; WARP test pool: 52 accounts
+== locate servers
+  priority candidates by server location: IN 2214, PH 1625, TR 1393, AR 597, KZ 519, KH 435, MO 31, BT 3
+  shadowsocks   5375 others -> testing 5375
+  vless       41838 others -> testing 41838
+  vmess        9888 others -> testing 9888
+  hysteria2     586 others -> testing 586
+  trojan       5799 others -> testing 5799
+  tuic            6 others -> testing 6
+  anytls         18 others -> testing 18
+  hysteria       10 others -> testing 10
+  socks       27236 others -> testing 27236
+  http        62649 others -> testing 62649
+  wireguard      25 others -> testing 25
+  priority countries (AR,BT,IN,KH,KZ,MO,PH,TR): testing 6817
+== reachability prefilter
+   71946 reachable
+== 12 proxy shards of ~5995 + 1 OpenVPN shard of 98
+---- work/log-0.txt
+== shard 0: 5996 nodes
+   5989 accepted by sing-box
+  batch 1: 9/400 alive
+  batch 2: 11/400 alive
+  batch 3: 11/400 alive
+  batch 4: 8/400 alive
+  batch 5: 6/400 alive
+  batch 6: 9/400 alive
+  batch 7: 10/400 alive
+  batch 8: 7/400 alive
+  batch 9: 5/400 alive
+  batch 10: 9/400 alive
+  batch 11: 6/400 alive
+  batch 12: 11/400 alive
+  batch 13: 7/400 alive
+  batch 14: 8/400 alive
+  batch 15: 13/389 alive
+   130 working
+== WARP chain test: 24 nodes with 4 WARP accounts
+   12 can carry WARP: US 1, SG 1, GB 1, FR 1, PL 1, HK 1, KR 1, SE 1, LT 1, EE 1, BG 1, CZ 1
+---- work/log-1.txt
+== shard 1: 5996 nodes
+   5992 accepted by sing-box
+  batch 1: 16/400 alive
+  batch 2: 4/400 alive
+  batch 3: 9/400 alive
+  batch 4: 9/400 alive
+  batch 5: 6/400 alive
+  batch 6: 12/400 alive
+  batch 7: 5/400 alive
+  batch 8: 9/400 alive
+  batch 9: 11/400 alive
+  batch 10: 15/400 alive
+  batch 11: 7/400 alive
+  batch 12: 8/400 alive
+  batch 13: 7/400 alive
+  batch 14: 8/400 alive
+  batch 15: 7/392 alive
+   133 working
+== WARP chain test: 24 nodes with 4 WARP accounts
+   14 can carry WARP: US 2, NL 2, GB 1, FR 1, HK 1, CH 1, KR 1, FI 1, IT 1, RU 1, TW 1, LV 1
+---- work/log-2.txt
+== shard 2: 5996 nodes
+   5994 accepted by sing-box
+  batch 1: 4/400 alive
+  batch 2: 12/400 alive
+  batch 3: 12/400 alive
+  batch 4: 11/400 alive
+  batch 5: 3/400 alive
+  batch 6: 10/400 alive
+  batch 7: 9/400 alive
+  batch 8: 9/400 alive
+  batch 9: 9/400 alive
+  batch 10: 7/400 alive
+  batch 11: 4/400 alive
+  batch 12: 12/400 alive
+  batch 13: 4/400 alive
+  batch 14: 6/400 alive
+  batch 15: 3/394 alive
+   115 working
+== WARP chain test: 24 nodes with 4 WARP accounts
+   11 can carry WARP: KZ 1, IN 1, US 1, DE 1, GB 1, LT 1, HK 1, LV 1, FI 1, AT 1, AU 1
+---- work/log-3.txt
+== shard 3: 5996 nodes
+   5995 accepted by sing-box
+  batch 1: 11/400 alive
+  batch 2: 7/400 alive
+  batch 3: 10/400 alive
+  batch 4: 12/400 alive
+  batch 5: 6/400 alive
+  batch 6: 11/400 alive
+  batch 7: 10/400 alive
+  batch 8: 4/400 alive
+  batch 9: 7/400 alive
+  batch 10: 10/400 alive
+  batch 11: 8/400 alive
+  batch 12: 8/400 alive
+  batch 13: 11/400 alive
+  batch 14: 8/400 alive
+  batch 15: 8/395 alive
+   131 working
+== WARP chain test: 24 nodes with 4 WARP accounts
+   12 can carry WARP: US 1, FR 1, GB 1, LV 1, SG 1, SE 1, BY 1, CH 1, TW 1, EE 1, KR 1, JP 1
+---- work/log-4.txt
+== shard 4: 5996 nodes
+   5993 accepted by sing-box
+  batch 1: 6/400 alive
+  batch 2: 10/400 alive
+  batch 3: 7/400 alive
+  batch 4: 10/400 alive
+  batch 5: 10/400 alive
+  batch 6: 8/400 alive
+  batch 7: 3/400 alive
+  batch 8: 9/400 alive
+  batch 9: 12/400 alive
+  batch 10: 11/400 alive
+  batch 11: 5/400 alive
+  batch 12: 3/400 alive
+  batch 13: 11/400 alive
+  batch 14: 8/400 alive
+  batch 15: 15/393 alive
+   128 working
+== WARP chain test: 24 nodes with 4 WARP accounts
+   6 can carry WARP: US 1, JP 1, CH 1, IT 1, AL 1, EE 1
+---- work/log-5.txt
+== shard 5: 5996 nodes
+   5991 accepted by sing-box
+  batch 1: 9/400 alive
+  batch 2: 6/400 alive
+  batch 3: 5/400 alive
+  batch 4: 4/400 alive
+  batch 5: 8/400 alive
+  batch 6: 10/400 alive
+  batch 7: 14/400 alive
+  batch 8: 14/400 alive
+  batch 9: 13/400 alive
+  batch 10: 8/400 alive
+  batch 11: 6/400 alive
+  batch 12: 12/400 alive
+  batch 13: 9/400 alive
+  batch 14: 8/400 alive
+  batch 15: 8/391 alive
+   134 working
+== WARP chain test: 24 nodes with 4 WARP accounts
+   9 can carry WARP: US 1, SG 1, PL 1, GB 1, SE 1, IT 1, CH 1, IN 1, NL 1
+---- work/log-6.txt
+== shard 6: 5995 nodes
+   5991 accepted by sing-box
+  batch 1: 7/400 alive
+  batch 2: 6/400 alive
+  batch 3: 9/400 alive
+  batch 4: 7/400 alive
+  batch 5: 10/400 alive
+  batch 6: 6/400 alive
+  batch 7: 12/400 alive
+  batch 8: 8/400 alive
+  batch 9: 11/400 alive
+  batch 10: 8/400 alive
+  batch 11: 7/400 alive
+  batch 12: 8/400 alive
+  batch 13: 10/400 alive
+  batch 14: 12/400 alive
+  batch 15: 8/391 alive
+   129 working
+== WARP chain test: 24 nodes with 4 WARP accounts
+   12 can carry WARP: CH 2, PH 1, DE 1, ES 1, GB 1, LT 1, IT 1, PL 1, FR 1, CL 1, PE 1
+---- work/log-7.txt
+== shard 7: 5995 nodes
+   5993 accepted by sing-box
+  batch 1: 14/400 alive
+  batch 2: 10/400 alive
+  batch 3: 8/400 alive
+  batch 4: 10/400 alive
+  batch 5: 10/400 alive
+  batch 6: 8/400 alive
+  batch 7: 6/400 alive
+  batch 8: 8/400 alive
+  batch 9: 8/400 alive
+  batch 10: 9/400 alive
+  batch 11: 11/400 alive
+  batch 12: 11/400 alive
+  batch 13: 4/400 alive
+  batch 14: 2/400 alive
+  batch 15: 7/393 alive
+   126 working
+== WARP chain test: 24 nodes with 4 WARP accounts
+   14 can carry WARP: US 2, KZ 1, NL 1, SG 1, FR 1, ES 1, LT 1, LV 1, BR 1, RU 1, BY 1, VN 1, CA 1
+---- work/log-8.txt
+== shard 8: 5995 nodes
+   5993 accepted by sing-box
+  batch 1: 7/400 alive
+  batch 2: 9/400 alive
+  batch 3: 6/400 alive
+  batch 4: 13/400 alive
+  batch 5: 3/400 alive
+  batch 6: 12/400 alive
+  batch 7: 8/400 alive
+  batch 8: 9/400 alive
+  batch 9: 3/400 alive
+  batch 10: 10/400 alive
+  batch 11: 3/400 alive
+  batch 12: 7/400 alive
+  batch 13: 6/400 alive
+  batch 14: 6/400 alive
+  batch 15: 6/393 alive
+   108 working
+== WARP chain test: 24 nodes with 4 WARP accounts
+   13 can carry WARP: US 2, IN 1, SG 1, NL 1, CA 1, FI 1, FR 1, IT 1, CH 1, EE 1, VN 1, HK 1
+---- work/log-9.txt
+== shard 9: 5995 nodes
+   5989 accepted by sing-box
+  batch 1: 3/400 alive
+  batch 2: 10/400 alive
+  batch 3: 11/400 alive
+  batch 4: 8/400 alive
+  batch 5: 13/400 alive
+  batch 6: 12/400 alive
+  batch 7: 8/400 alive
+  batch 8: 9/400 alive
+  batch 9: 6/400 alive
+  batch 10: 10/400 alive
+  batch 11: 11/400 alive
+  batch 12: 12/400 alive
+  batch 13: 10/400 alive
+  batch 14: 8/400 alive
+  batch 15: 8/389 alive
+   139 working
+== WARP chain test: 24 nodes with 4 WARP accounts
+   13 can carry WARP: TR 1, FR 1, IT 1, LV 1, CA 1, SE 1, PL 1, LT 1, DE 1, CL 1, AU 1, EE 1, BY 1
+---- work/log-10.txt
+== shard 10: 5995 nodes
+   5990 accepted by sing-box
+  batch 1: 11/400 alive
+  batch 2: 6/400 alive
+  batch 3: 4/400 alive
+  batch 4: 6/400 alive
+  batch 5: 7/400 alive
+  batch 6: 11/400 alive
+  batch 7: 8/400 alive
+  batch 8: 12/400 alive
+  batch 9: 12/400 alive
+  batch 10: 7/400 alive
+  batch 11: 7/400 alive
+  batch 12: 8/400 alive
+  batch 13: 5/400 alive
+  batch 14: 6/400 alive
+  batch 15: 8/390 alive
+   118 working
+== WARP chain test: 24 nodes with 4 WARP accounts
+   8 can carry WARP: IN 1, US 1, NL 1, SG 1, CA 1, ES 1, PE 1, PL 1
+---- work/log-11.txt
+== shard 11: 5995 nodes
+   5989 accepted by sing-box
+  batch 1: 15/400 alive
+  batch 2: 1/400 alive
+  batch 3: 11/400 alive
+  batch 4: 11/400 alive
+  batch 5: 8/400 alive
+  batch 6: 8/400 alive
+  batch 7: 5/400 alive
+  batch 8: 10/400 alive
+  batch 9: 12/400 alive
+  batch 10: 4/400 alive
+  batch 11: 11/400 alive
+  batch 12: 11/400 alive
+  batch 13: 11/400 alive
+  batch 14: 7/400 alive
+  batch 15: 8/389 alive
+   133 working
+== WARP chain test: 24 nodes with 4 WARP accounts
+   9 can carry WARP: US 1, GB 1, PL 1, IT 1, CH 1, LV 1, BG 1, RO 1, RU 1
+---- work/log-ovpn.txt
+== shard ovpn: 98 nodes
+   98 accepted by sing-box
+  batch 1: 54/98 alive
+   54 working
+== WARP chain test: 24 nodes with 4 WARP accounts
+   13 can carry WARP: JP 6, KR 3, BG 2, HU 1, TH 1
+     130  alive-0.json
+     133  alive-1.json
+     118  alive-10.json
+     133  alive-11.json
+     115  alive-2.json
+     131  alive-3.json
+     128  alive-4.json
+     134  alive-5.json
+     129  alive-6.json
+     126  alive-7.json
+     108  alive-8.json
+     139  alive-9.json
+      54  alive-ovpn.json
+== IP type
+   dc 1028, isp 326, mobile 26
+== wrote 1380 nodes in 68 countries -> out
