@@ -382,8 +382,6 @@ class BoxCore(private val service: Service, private val vpn: VpnService?) : Plat
         return pfd.fd
     }
 
-    override fun useProcFS(): Boolean = false
-
     override fun findConnectionOwner(
         ipProtocol: Int,
         sourceAddress: String,
@@ -458,6 +456,8 @@ class BoxCore(private val service: Service, private val vpn: VpnService?) : Plat
     }
 
     override fun underNetworkExtension(): Boolean = false
+
+    override fun underAppStore(): Boolean = false
 
     override fun includeAllNetworks(): Boolean = false
 
