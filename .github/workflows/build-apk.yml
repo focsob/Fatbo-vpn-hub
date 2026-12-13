@@ -69,10 +69,28 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+
+      - name: Restore release signing keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::KEYSTORE_BASE64 secret is not set. Refusing to build or publish a debug-signed release APK."
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/vpnhub-release.keystore"
+          chmod 600 "$RUNNER_TEMP/vpnhub-release.keystore"
+
+          
       - name: Build APK
         working-directory: android
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           set -o pipefail
+          export KEYSTORE_PATH="$RUNNER_TEMP/vpnhub-release.keystore"
           mkdir -p "$GITHUB_WORKSPACE/logs"
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon --stacktrace \
@@ -80,6 +98,7 @@ jobs:
             -PbuildNumber="${GITHUB_RUN_NUMBER}" \
             -PrepoSlug="${GITHUB_REPOSITORY}" 2>&1 | tee "$GITHUB_WORKSPACE/logs/gradle.log"
           cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/FatboVPNhub.apk"
+          
 
       - name: Upload build log to the logs branch
         if: always()
