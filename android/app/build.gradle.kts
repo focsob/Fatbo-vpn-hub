@@ -24,6 +24,8 @@ android {
         buildConfigField("String", "NODES_URL", "\"$nodesUrl\"")
         buildConfigField("String", "REPO", "\"$repoSlug\"")
         ndk { abiFilters += listOf("arm64-v8a") }
+        // UI is Chinese/English only; drop the dozens of library locale variants
+        resConfigs("en", "zh")
     }
 
     signingConfigs {
@@ -59,7 +61,9 @@ android {
     }
 
     packaging {
-        jniLibs { useLegacyPackaging = true }
+        // minSdk 36 loads .so straight from the APK; legacy packaging stored libbox.so
+        // uncompressed and extracted it at install, inflating the APK by tens of MB
+        jniLibs { useLegacyPackaging = false }
     }
 }
 
@@ -77,7 +81,6 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.10.1")
     implementation("androidx.core:core-ktx:1.16.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.1")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.1")
     implementation("androidx.work:work-runtime-ktx:2.10.2")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")

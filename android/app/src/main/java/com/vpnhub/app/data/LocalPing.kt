@@ -3,6 +3,7 @@ package com.vpnhub.app.data
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
@@ -14,6 +15,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import java.net.InetSocketAddress
 import java.net.Socket
+import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * After each list refresh (and on demand), measure the real round-trip time from THIS phone to each
@@ -33,6 +35,15 @@ object LocalPing {
 
     private val _checking = MutableStateFlow(false)
     val checking: StateFlow<Boolean> = _checking
+
+    /** Only one measurement run at a time; a second caller (refresh prune vs manual test) is skipped. */
+    private val runLock = Mutex()
+
+    /**
+     * UDP-only protocols: a TCP handshake to their port proves nothing (usually RST / silence),
+     * so they must not be marked dead by this test. They keep their cloud-tested latency.
+     */
+    private val UDP_PROTOCOLS = setOf("hysteria2", "hysteria", "tuic", "wireguard")
 
     /** Measured latency if we have it, otherwise the cloud-tested latency. */
     fun latency(node: Node): Int = _pings.value[node.id] ?: node.latency
@@ -65,12 +76,13 @@ object LocalPing {
     private suspend fun connectMs(host: String, port: Int, timeoutMs: Int): Int = withContext(Dispatchers.IO) {
         withTimeoutOrNull(timeoutMs + 500L) {
             runCatching {
-                val s = Socket()
-                val t0 = System.nanoTime()
-                s.connect(InetSocketAddress(host, port), timeoutMs)
-                val ms = ((System.nanoTime() - t0) / 1_000_000).toInt()
-                runCatching { s.close() }
-                ms.coerceAtLeast(1)
+                // use{} closes the socket on failure too; hundreds of leaked fds otherwise
+                Socket().use { s ->
+                    val t0 = System.nanoTime()
+                    s.connect(InetSocketAddress(host, port), timeoutMs)
+                    val ms = ((System.nanoTime() - t0) / 1_000_000).toInt()
+                    ms.coerceAtLeast(1)
+                }
             }.getOrDefault(-1)
         } ?: -1
     }
@@ -79,24 +91,33 @@ object LocalPing {
      * Measure up to [cap] nodes (fastest first by whatever latency we already know), [concurrency] at a
      * time. Records real latency and which nodes are unreachable. Nodes not measured keep their old value.
      */
-    suspend fun measure(nodes: List<Node>, cap: Int = 1000, concurrency: Int = 64, timeoutMs: Int = 2000) {
-        if (nodes.isEmpty()) return
+    suspend fun measure(nodes: List<Node>, cap: Int = 1000, concurrency: Int = 32, timeoutMs: Int = 2000) {
+        if (nodes.isEmpty() || !runLock.tryLock()) return
         _checking.value = true
         try {
-            val targets = nodes.sortedBy { latency(it).let { l -> if (l <= 0) Int.MAX_VALUE else l } }.take(cap)
+            val targets = nodes
+                .filter { it.protocol !in UDP_PROTOCOLS }
+                .sortedBy { latency(it).let { l -> if (l <= 0) Int.MAX_VALUE else l } }
+                .take(cap)
+            // many nodes share one server endpoint; probe each host:port once, apply to all of them
+            val byEndpoint = targets.groupBy { hostPort(it) }
             val gate = Semaphore(concurrency)
             val dead = HashSet<String>()
             val got = HashMap<String, Int>()
+            val done = AtomicInteger(0)
             coroutineScope {
-                targets.map { node ->
+                byEndpoint.map { (hp, group) ->
                     async {
                         gate.withPermit {
-                            val hp = hostPort(node)
                             val ms = if (hp == null) -1 else connectMs(hp.first, hp.second, timeoutMs)
-                            if (ms < 0) {
-                                synchronized(dead) { dead.add(node.id) }
-                            } else {
-                                synchronized(got) { got[node.id] = ms }
+                            synchronized(got) {
+                                if (ms < 0) group.forEach { dead.add(it.id) }
+                                else group.forEach { got[it.id] = ms }
+                            }
+                            // publish in batches so the list re-sorts progressively instead of
+                            // only after the slowest timeout, without recomposing per result
+                            if (done.incrementAndGet() % 128 == 0) {
+                                _pings.value = _pings.value + synchronized(got) { HashMap(got) }
                             }
                         }
                     }
@@ -106,6 +127,7 @@ object LocalPing {
             _dead.value = dead
         } finally {
             _checking.value = false
+            runLock.unlock()
         }
     }
 

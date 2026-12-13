@@ -22,6 +22,7 @@ import hashlib
 import json
 import os
 import random
+import re
 import socket
 import sys
 from collections import Counter, defaultdict
@@ -42,16 +43,23 @@ MAX_PER_PROTOCOL = int(ENV("MAX_PER_PROTOCOL", "1000000"))  # no sampling: test 
 # (Tradeoff: nodes.json grows; set these env vars to re-cap if it ever hurts.)
 PER_COUNTRY = int(ENV("PER_COUNTRY", "1000000"))
 PER_EXIT_IP = int(ENV("PER_EXIT_IP", "1000000"))
-# VPN Gate: 0 = every server the API lists, all countries, no filtering.
-# The API currently returns ~100 rows, which the single existing "ovpn"
-# workflow runner tests in about one batch (batch 100, warmup 20s + 2x20s
-# probes, worst ~110s per batch), well inside the 20-minute job timeout.
-# OVPN_SHARDS therefore defaults to 1 so no workflow-file change is needed:
-# prepare writes shard-ovpn.json, matching the existing matrix entry. If the
-# API ever returns thousands, either set VPNGATE_LIMIT to keep only the
-# best-scored, or raise OVPN_SHARDS together with ovpnN matrix entries in
-# the workflow (prepare then writes shard-ovpn0.json, shard-ovpn1.json, ...).
+# VPN Gate: 0 = every server each source lists, all countries, no filtering.
+# Each source is a different ~98-row rolling window (official API, official
+# mirrors, GitHub CSV mirrors), plus a capped slice of the 7-day pool, so
+# after remote-level de-duplication expect ~600-680 unique OpenVPN servers
+# per run. The single existing "ovpn" workflow runner tests them in batches
+# of 100 (warmup 20s + 2x20s probes, worst ~110s per batch), i.e. worst
+# ~13 minutes, inside the 20-minute job timeout. OVPN_SHARDS therefore
+# defaults to 1 so no workflow-file change is needed: prepare writes
+# shard-ovpn.json, matching the existing matrix entry. If the load ever
+# hurts, lower VPNGATE_POOL_LIMIT / VPNGATE_MIRRORS_MAX, set VPNGATE_LIMIT
+# to keep only the best-scored per CSV source, or raise OVPN_SHARDS together
+# with ovpnN matrix entries in the workflow (prepare then writes
+# shard-ovpn0.json, shard-ovpn1.json, ...).
 VPNGATE_LIMIT = int(ENV("VPNGATE_LIMIT", "0"))
+VPNGATE_POOL_LIMIT = int(ENV("VPNGATE_POOL_LIMIT", "200"))
+VPNGATE_POOL_MAX_AGE_H = float(ENV("VPNGATE_POOL_MAX_AGE_H", "6"))
+VPNGATE_MIRRORS_MAX = int(ENV("VPNGATE_MIRRORS_MAX", "8"))
 OVPN_SHARDS = int(ENV("OVPN_SHARDS", "1"))  # parallel OpenVPN test runners
 TEST_TIMEOUT = int(ENV("TEST_TIMEOUT", "10"))
 TEST_CONCURRENCY = int(ENV("TEST_CONCURRENCY", "128"))
@@ -84,8 +92,8 @@ def read_sources(paths: list[str]) -> list[tuple[str, str]]:
             if not line or line.startswith("#"):
                 continue
             parts = line.split()
-            if parts[0] in ("vpngate", "ovpn", "warp", "socks5", "http", "https",
-                            "scrape5", "scrapeh") and len(parts) >= 2:
+            if parts[0] in ("vpngate", "vpngatemirrors", "vpngatepool", "ovpn", "warp",
+                            "socks5", "http", "https", "scrape5", "scrapeh") and len(parts) >= 2:
                 out.append((parts[0], parts[1]))
             elif parts[0].startswith(("http://", "https://", "file://")):
                 out.append(("sub", parts[0]))
@@ -151,6 +159,14 @@ def fetch_all(sources: list[tuple[str, str]]) -> tuple[list[dict], list[dict], l
                 got = extra.vpngate(val, VPNGATE_LIMIT)  # all countries, uncapped by default
                 print(f"  {len(got):6d}  {val} (OpenVPN)")
                 ovpn += got
+            elif kind == "vpngatemirrors":
+                got = extra.vpngate_mirrors(val, VPNGATE_MIRRORS_MAX, VPNGATE_LIMIT)
+                print(f"  {len(got):6d}  {val} (OpenVPN mirrors)")
+                ovpn += got
+            elif kind == "vpngatepool":
+                got = extra.vpngate_pool(val, VPNGATE_POOL_LIMIT, VPNGATE_POOL_MAX_AGE_H)
+                print(f"  {len(got):6d}  {val} (OpenVPN pool)")
+                ovpn += got
             elif kind == "ovpn":
                 ovpn += extra.ovpn_url(val)
             elif kind == "warp":
@@ -159,7 +175,10 @@ def fetch_all(sources: list[tuple[str, str]]) -> tuple[list[dict], list[dict], l
                 warp += got
         except Exception as e:  # noqa: BLE001
             print(f"  ! {kind} {val}: {e}")
-    return list(proxies.values()), ovpn, warp
+    deduped = extra.dedupe_ovpn(ovpn)  # same remote from several windows tested once
+    if len(deduped) != len(ovpn):
+        print(f"  OpenVPN de-duplicated by remote: {len(ovpn)} -> {len(deduped)}")
+    return list(proxies.values()), deduped, warp
 
 
 def _server_host(n: dict) -> str:
@@ -297,8 +316,10 @@ def annotate_ip_types(nodes: list[dict]) -> None:
             n["ip_type"] = got.get("ip_type", "unknown")
             n["isp"] = got.get("isp", "")
         # the exit IP's registered country is finer-grained than Cloudflare's colo for rare countries
-        cc = got.get("cc")
-        if cc:
+        # (validate: ip-api is plain HTTP on the free tier, so a spoofed
+        # reply must not inject values like "WARP"/"MINE" as a country)
+        cc = got.get("cc") or ""
+        if re.fullmatch(r"[A-Z]{2}", cc):
             n["country"] = cc
     print("   " + ", ".join(f"{k} {v}" for k, v in Counter(n["ip_type"] for n in nodes).most_common()))
 

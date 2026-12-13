@@ -108,7 +108,6 @@ fun MainScreen(
     val label by VpnState.label.collectAsStateWithLifecycle()
     val vpnError by VpnState.error.collectAsStateWithLifecycle()
     val splitWarning by VpnState.splitWarning.collectAsStateWithLifecycle()
-    val speed by SpeedMeter.speed.collectAsStateWithLifecycle()
     val splitRules by Prefs.splitRules.collectAsStateWithLifecycle()
     var showSplit by remember { mutableStateOf(false) }
     var showDiag by remember { mutableStateOf(false) }
@@ -129,17 +128,36 @@ fun MainScreen(
     val scope = rememberCoroutineScope()
     // real latency measured on THIS phone when available, otherwise the cloud-tested value
     fun lat(n: Node): Int = pings[n.id] ?: n.latency
-    // the user's own nodes are always shown; downloaded ones go through the filters
-    val filtered = (privateNodes + list?.nodes.orEmpty())
-        .filter { it.private || (it.id !in dead && Protocols.matches(it, protocols) && IpTypes.matches(it, ipTypes)) }
-    // WARP mode lists the nodes that can carry WARP, grouped by the country WARP then exits in
-    val visible = if (warpMode) filtered.filter { it.warpCc != null } else filtered
-    val byCountry = visible.groupBy { if (warpMode) it.warpCc!! else it.country }.entries.sortedWith(
-        compareByDescending<Map.Entry<String, List<Node>>> { it.key == "MINE" }
-            .thenBy { it.key == "WARP" || it.key == "ZZ" }
-            .thenByDescending { it.value.size },
-    )
-    val shownCountries = byCountry.filter { Countries.matches(it.key, countryQuery) }
+    // Filtering/grouping/sorting the uncapped list is the expensive part of this screen;
+    // remember it so unrelated recompositions (speed tick, dialogs, selection) don't redo it.
+    // Nodes inside each country come out pre-sorted fastest-first.
+    val (visible, byCountry) = remember(list, privateNodes, dead, protocols, ipTypes, warpMode, pings) {
+        fun latOf(n: Node): Int = pings[n.id] ?: n.latency
+        // the user's own nodes are always shown; downloaded ones go through the filters
+        val filtered = (privateNodes + list?.nodes.orEmpty())
+            .filter { it.private || (it.id !in dead && Protocols.matches(it, protocols) && IpTypes.matches(it, ipTypes)) }
+        // WARP mode lists the nodes that can carry WARP, grouped by the country WARP then exits in
+        val vis = if (warpMode) filtered.filter { it.warpCc != null } else filtered
+        val grouped = vis.groupBy { if (warpMode) it.warpCc!! else it.country }.entries.sortedWith(
+            compareByDescending<Map.Entry<String, List<Node>>> { it.key == "MINE" }
+                .thenBy { it.key == "WARP" || it.key == "ZZ" }
+                .thenByDescending { it.value.size },
+        ).map { (cc, nodes) ->
+            cc to nodes.sortedBy { latOf(it).let { l -> if (l <= 0) Int.MAX_VALUE else l } }
+        }
+        vis to grouped
+    }
+    val shownCountries = remember(byCountry, countryQuery) {
+        byCountry.filter { Countries.matches(it.first, countryQuery) }
+    }
+    // counts for the JP / KR / residential quick-select chips
+    val (jpCount, krCount, residentialCount) = remember(byCountry, visible) {
+        Triple(
+            byCountry.firstOrNull { it.first == "JP" }?.second?.size ?: 0,
+            byCountry.firstOrNull { it.first == "KR" }?.second?.size ?: 0,
+            visible.count { it.ipType == "residential" },
+        )
+    }
 
     fun select(s: Selection) {
         Prefs.select(s)
@@ -178,7 +196,6 @@ fun MainScreen(
                     label = label,
                     error = vpnError ?: repoError,
                     warning = splitWarning,
-                    speed = speed,
                     updated = list?.updated?.let(::formatUpdated),
                     total = visible.size,
                     countries = byCountry.size,
@@ -270,7 +287,7 @@ fun MainScreen(
                                 Prefs.setIpTypes(if (t in ipTypes) ipTypes - t else ipTypes + t)
                                 onSelectionChanged()
                             },
-                            label = { Text(IpTypes.label(t)) },
+                            label = { Text(if (t == "residential") "🏠 Residential 住宅" else IpTypes.label(t)) },
                         )
                     }
                 }
@@ -321,6 +338,44 @@ fun MainScreen(
                 )
                 HorizontalDivider()
             }
+            if (jpCount > 0 || krCount > 0 || residentialCount > 0) {
+                item {
+                    Row(
+                        Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text("快捷", style = MaterialTheme.typography.labelMedium)
+                        if (jpCount > 0) {
+                            FilterChip(
+                                selected = selection == Selection.Country("JP"),
+                                onClick = { select(Selection.Country("JP")) },
+                                label = { Text("${Countries.flag("JP")} 日本 JP · $jpCount") },
+                            )
+                        }
+                        if (krCount > 0) {
+                            FilterChip(
+                                selected = selection == Selection.Country("KR"),
+                                onClick = { select(Selection.Country("KR")) },
+                                label = { Text("${Countries.flag("KR")} 韓國 KR · $krCount") },
+                            )
+                        }
+                        if (residentialCount > 0 || ipTypes == setOf("residential")) {
+                            val residentialOnly = ipTypes == setOf("residential")
+                            FilterChip(
+                                selected = residentialOnly,
+                                onClick = {
+                                    Prefs.setIpTypes(
+                                        if (residentialOnly) IpTypes.all.toSet() else setOf("residential"),
+                                    )
+                                    onSelectionChanged()
+                                },
+                                label = { Text("🏠 只看住宅 · $residentialCount") },
+                            )
+                        }
+                    }
+                }
+            }
             if (list == null) {
                 item {
                     Text(
@@ -359,8 +414,7 @@ fun MainScreen(
                     }
                 }
             }
-            shownCountries.forEach { (cc, nodes) ->
-                val sorted = nodes.sortedBy { lat(it).let { l -> if (l <= 0) Int.MAX_VALUE else l } }
+            shownCountries.forEach { (cc, sorted) ->
                 val isOpen = cc in expanded
                 item(key = "c-$cc") {
                     CountryRow(
@@ -411,13 +465,15 @@ private fun StatusCard(
     label: String,
     error: String?,
     warning: String?,
-    speed: SpeedMeter.Speed,
     updated: String?,
     total: Int,
     countries: Int,
     onConnect: () -> Unit,
     onDisconnect: () -> Unit,
 ) {
+    // collected here, not in MainScreen, so the 1s speed tick only recomposes this card
+    // instead of re-running the whole node-list filtering/grouping every second
+    val speed by SpeedMeter.speed.collectAsStateWithLifecycle()
     val connected = status == VpnState.Status.Connected
     Card(
         Modifier.fillMaxWidth().padding(12.dp),
@@ -509,12 +565,16 @@ private fun CountryRow(
     onClick: () -> Unit,
     onToggle: () -> Unit,
 ) {
-    val protoSummary = nodes.groupingBy { it.protocol }.eachCount().entries
-        .sortedByDescending { it.value }
-        .joinToString(" · ") { "${Protocols.label(it.key)} ${it.value}" }
-    val typeSummary = nodes.groupingBy { it.ipType }.eachCount().entries
-        .sortedByDescending { it.value }
-        .joinToString(" · ") { "${IpTypes.short(it.key)} ${it.value}" }
+    val protoSummary = remember(nodes) {
+        nodes.groupingBy { it.protocol }.eachCount().entries
+            .sortedByDescending { it.value }
+            .joinToString(" · ") { "${Protocols.label(it.key)} ${it.value}" }
+    }
+    val typeSummary = remember(nodes) {
+        nodes.groupingBy { it.ipType }.eachCount().entries
+            .sortedByDescending { it.value }
+            .joinToString(" · ") { "${IpTypes.short(it.key)} ${it.value}" }
+    }
     Row(
         Modifier.fillMaxWidth().clickable(onClick = onClick).padding(start = 16.dp, top = 10.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically,

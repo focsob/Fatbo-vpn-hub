@@ -5,6 +5,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 
 val json = Json {
     ignoreUnknownKeys = true
@@ -78,8 +79,10 @@ object Protocols {
         "wireguard", "openvpn", "naive", "snell", "ssh", "socks", "http",
     )
 
+    private val allSet = all.toSet()
+
     /** New protocols the app does not know yet are always shown. */
-    fun matches(node: Node, enabled: Set<String>): Boolean = node.protocol !in all || node.protocol in enabled
+    fun matches(node: Node, enabled: Set<String>): Boolean = node.protocol !in allSet || node.protocol in enabled
 
     fun label(p: String) = when (p) {
         "vless" -> "VLESS"
@@ -103,7 +106,8 @@ object Protocols {
 
 /** Kind of network the exit IP belongs to. */
 object IpTypes {
-    val all = listOf("dc", "residential", "isp", "mobile")
+    // residential first: it is the type users look for, so its chip leads the row
+    val all = listOf("residential", "isp", "mobile", "dc")
 
     fun label(t: String) = when (t) {
         "dc" -> "Data Centre"
@@ -129,7 +133,15 @@ object IpTypes {
 object Countries {
     private val zh = Locale.forLanguageTag("zh-Hant-HK")
 
-    fun name(code: String): String = when (code) {
+    // name/flag lookups run per country row on every recomposition and per search keystroke;
+    // Locale.Builder + ICU display-name resolution is far too heavy to redo each time
+    private val nameCache = ConcurrentHashMap<String, String>()
+    private val nameEnCache = ConcurrentHashMap<String, String>()
+    private val flagCache = ConcurrentHashMap<String, String>()
+
+    fun name(code: String): String = nameCache.getOrPut(code) { computeName(code) }
+
+    private fun computeName(code: String): String = when (code) {
         "MINE" -> "🔒 我嘅節點（私人）"
         "WARP" -> "Cloudflare WARP（就近出口）"
         "ZZ", "XX" -> "未知地區"
@@ -138,9 +150,10 @@ object Countries {
             .getOrNull()?.ifBlank { null } ?: code
     }
 
-    private fun nameEn(code: String): String =
+    private fun nameEn(code: String): String = nameEnCache.getOrPut(code) {
         runCatching { Locale.Builder().setRegion(code).build().getDisplayCountry(Locale.ENGLISH) }
             .getOrNull()?.ifBlank { null } ?: code
+    }
 
     /** True if [query] matches the country code, its Chinese name, or its English name (case-insensitive). */
     fun matches(code: String, query: String): Boolean {
@@ -152,12 +165,16 @@ object Countries {
             nameEn(code).lowercase().contains(lq)
     }
 
-    fun flag(code: String): String {
-        if (code == "MINE") return "🔒"
-        if (code == "WARP") return "☁️"
-        if (code.length != 2 || !code.all { it in 'A'..'Z' } || code == "ZZ" || code == "XX" || code == "T1") return "🌐"
-        val base = 0x1F1E6 - 'A'.code
-        return String(Character.toChars(base + code[0].code)) + String(Character.toChars(base + code[1].code))
+    fun flag(code: String): String = flagCache.getOrPut(code) {
+        when {
+            code == "MINE" -> "🔒"
+            code == "WARP" -> "☁️"
+            code.length != 2 || !code.all { it in 'A'..'Z' } || code == "ZZ" || code == "XX" || code == "T1" -> "🌐"
+            else -> {
+                val base = 0x1F1E6 - 'A'.code
+                String(Character.toChars(base + code[0].code)) + String(Character.toChars(base + code[1].code))
+            }
+        }
     }
 }
 

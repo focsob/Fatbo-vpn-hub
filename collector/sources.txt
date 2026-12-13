@@ -1,7 +1,9 @@
 # 內置公開節點來源（每小時由 GitHub Actions 抓取、測試）
 # 格式：
 #   https://...            訂閱網址（純文字或 base64，內含 vless:// vmess:// trojan:// hysteria2:// wireguard:// 連結）
-#   vpngate <網址>          VPN Gate 公開 OpenVPN 伺服器清單
+#   vpngate <網址>          VPN Gate 公開 OpenVPN 伺服器清單（官方 API 或 GitHub CSV 鏡像）
+#   vpngatemirrors <網址>   VPN Gate 官方鏡像清單頁（sites.aspx），逐個鏡像抓 API
+#   vpngatepool <網址>      VPN Gate 7 日滾動池 servers.json（只取最近見到嘅）
 #   ovpn <網址>             單一 .ovpn 檔
 #   warp <數量>             測試「節點 → WARP」用嘅 WARP 帳戶數目（私人，唔會公開）
 # 想加自己嘅來源，請改 custom_sources.txt（同一格式），唔使改呢個檔。
@@ -23,7 +25,15 @@ https://raw.githubusercontent.com/Pawdroid/Free-servers/main/static/sub_en
 https://raw.githubusercontent.com/aiboboxx/v2rayfree/main/sub
 https://raw.githubusercontent.com/mfuu/v2ray/master/sub
 
-vpngate http://www.vpngate.net/api/iphone/
+# VPN Gate 每個來源只回 ~98 個嘅 rolling window，唔同來源幾乎唔重疊，
+# 所以官方 + 官方鏡像 + 3 個 GitHub CSV 鏡像 + 滾動池一齊抓，
+# 再按 remote 去重（估計每小時 ~600-680 個 unique 待測）。
+vpngate https://www.vpngate.net/api/iphone/
+vpngatemirrors https://www.vpngate.net/en/sites.aspx
+vpngate https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/main/data/vpngate.csv
+vpngate https://raw.githubusercontent.com/rainsstory/vpngate-mirror/main/api/iphone/index.html
+vpngate https://raw.githubusercontent.com/douyuyin123-bit/vpngate-us-mirror/main/vpngate-us.csv
+vpngatepool https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/main/pool/servers.json
 warp 52
 
 # 優先國家：菲律賓、印度、土耳其、阿根廷、哈薩克斯坦（按國家分好嘅清單）

@@ -21,7 +21,10 @@ import time
 import urllib.error
 import urllib.request
 
+# Free tier has no HTTPS ("SSL unavailable for this endpoint"), so this
+# stays HTTP; every field taken from the reply is validated before use.
 API = "http://ip-api.com/batch?fields=status,query,countryCode,isp,org,as,mobile,hosting,reverse"
+_CC_RE = re.compile(r"^[A-Z]{2}$")
 DC_LISTS = [
     "https://raw.githubusercontent.com/X4BNet/lists_vpn/main/output/datacenter/ipv4.txt",
     "https://raw.githubusercontent.com/X4BNet/lists_vpn/main/output/datacenter/ipv6.txt",
@@ -145,5 +148,6 @@ def classify(ips: list[str]) -> dict[str, dict]:
             kind = "residential"
         else:
             kind = "isp"
-        result[ip] = {"ip_type": kind, "isp": isp[:60], "cc": (row.get("countryCode") or "").upper()}
+        cc = str(row.get("countryCode") or "").strip().upper()
+        result[ip] = {"ip_type": kind, "isp": isp[:60], "cc": cc if _CC_RE.match(cc) else ""}
     return result

@@ -6,6 +6,7 @@ import base64
 import csv
 import datetime
 import io
+import ipaddress
 import json
 import os
 import re
@@ -65,9 +66,39 @@ def scrape_proxies(url: str, scheme: str, timeout: int = 30, cap: int = 10000) -
 
 # --------------------------------------------------------------------------- OpenVPN
 
+# Directives that can run scripts / read local files / take over the client.
+# Profiles come from third-party mirrors and are republished verbatim in
+# nodes.json for use in other OpenVPN apps, so strip these before publishing.
+_DANGEROUS_OVPN = {
+    "up", "down", "route-up", "route-pre-down", "down-pre", "ipchange",
+    "learn-address", "client-connect", "client-disconnect", "plugin",
+    "script-security", "management", "tls-verify", "auth-user-pass-verify",
+    "config", "setenv", "log", "log-append", "status", "writepid",
+    "daemon", "chroot", "cd", "tmp-dir", "crl-verify",
+}
+
+
 def _tidy_ovpn(text: str) -> str:
-    lines = [ln.rstrip() for ln in text.replace("\r", "").splitlines()]
-    lines = [ln for ln in lines if ln.strip() and not ln.lstrip().startswith(("#", ";"))]
+    kept, in_block = [], False
+    for ln in text.replace("\r", "").splitlines():
+        s = ln.strip()
+        if not s or s.startswith(("#", ";")):
+            continue
+        if s.startswith("</"):
+            in_block = False
+        elif s.startswith("<") and s.endswith(">"):
+            in_block = True
+        elif not in_block:
+            parts = s.split()
+            key = parts[0].lower()
+            if key in _DANGEROUS_OVPN:
+                continue
+            # auth-user-pass <file> reads credentials from a local path;
+            # the bare form (prompt) is left so ovpn_to_singbox rejects it.
+            if key == "auth-user-pass" and len(parts) > 1:
+                continue
+        kept.append(ln.rstrip())
+    lines = kept
     body = "\n".join(lines)
     m = re.search(r"^cipher\s+(\S+)", body, re.M)
     if m and "data-ciphers" not in body:
@@ -178,9 +209,41 @@ def _ovpn_node(text: str, country_hint: str | None, exit_ip: str = "", score: in
             "country_hint": country_hint, "exit_ip_hint": exit_ip, "score": score}
 
 
-def vpngate(url: str, limit: int = 0) -> list[dict]:
-    """Every VPN Gate server the API lists, all countries (limit<=0 = no cap)."""
-    text = http_get(url)
+_CC_RE = re.compile(r"^[A-Z]{2}$")
+
+
+def _cc(value: object) -> str:
+    cc = str(value or "").strip().upper()
+    return cc if _CC_RE.match(cc) else "ZZ"
+
+
+def _vpngate_get(url: str, timeout: int = 30) -> str:
+    """Fetch a vpngate.net URL over HTTPS, falling back to HTTP.
+
+    The official site supports HTTPS (GitHub Actions runners use it), but
+    some networks get an empty reply on HTTPS while HTTP works, so try
+    HTTPS first and only downgrade for vpngate.net itself. Other hosts
+    (GitHub mirrors) are fetched exactly as given.
+    """
+    host = (urllib.parse.urlparse(url).hostname or "").lower()
+    if host != "vpngate.net" and not host.endswith(".vpngate.net"):
+        return http_get(url, timeout=timeout)
+    https_url = re.sub(r"^http://", "https://", url)
+    http_url = re.sub(r"^https://", "http://", url)
+    last_err: Exception | None = None
+    for candidate in dict.fromkeys((https_url, http_url)):
+        try:
+            text = http_get(candidate, timeout=timeout)
+            if text.strip():
+                return text
+            last_err = ValueError(f"empty reply from {candidate}")
+        except Exception as e:  # noqa: BLE001
+            last_err = e
+    raise last_err or ValueError(f"could not fetch {url}")
+
+
+def _vpngate_csv(text: str, limit: int = 0) -> list[dict]:
+    """Parse one VPN Gate API CSV snapshot (official, mirror or GitHub copy)."""
     rows = [ln for ln in text.splitlines() if ln and not ln.startswith("*")]
     if rows and rows[0].startswith("#"):
         rows[0] = rows[0][1:]
@@ -188,16 +251,165 @@ def vpngate(url: str, limit: int = 0) -> list[dict]:
     for row in csv.DictReader(io.StringIO("\n".join(rows))):
         try:
             ovpn = base64.b64decode(row.get("OpenVPN_ConfigData_Base64") or "").decode("utf-8", "ignore")
-            score = int(row.get("Score") or 0)
+            score = int(float(row.get("Score") or 0))
         except (ValueError, TypeError):
             continue
         if "remote " not in ovpn:
             continue
-        node = _ovpn_node(ovpn, (row.get("CountryShort") or "ZZ").upper()[:2], (row.get("IP") or "").strip(), score)
+        node = _ovpn_node(ovpn, _cc(row.get("CountryShort")), (row.get("IP") or "").strip(), score)
         if node:
             out.append(node)
     out.sort(key=lambda n: -n["score"])  # best first, so a cap (if ever set) keeps the best
     return out[:limit] if limit > 0 else out
+
+
+def vpngate(url: str, limit: int = 0) -> list[dict]:
+    """Every VPN Gate server the API lists, all countries (limit<=0 = no cap)."""
+    return _vpngate_csv(_vpngate_get(url), limit)
+
+
+_MIRROR_RE = re.compile(r"https?://([A-Za-z0-9.-]+):(\d{2,5})/en/")
+
+
+def vpngate_mirrors(sites_url: str, max_mirrors: int = 8, limit: int = 0) -> list[dict]:
+    """VPN Gate official mirror sites: each mirror's API returns a different
+    ~98-server rolling window, so merging them multiplies coverage.
+    Mirror IP:port pairs rotate daily, so discover them from sites.aspx
+    every run instead of hard-coding."""
+    html = _vpngate_get(sites_url)
+    mirrors: list[str] = []
+    for host, port_s in _MIRROR_RE.findall(html):
+        port = int(port_s)
+        if not (1 <= port <= 65535) or host.lower() in ("localhost",) or host.lower().endswith(".local"):
+            continue
+        try:
+            if not ipaddress.ip_address(host).is_global:
+                continue  # never fetch private/loopback/link-local targets from a web page
+        except ValueError:
+            if not re.fullmatch(r"[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?", host):
+                continue
+        base = f"http://{host}:{port}"
+        if base not in mirrors:
+            mirrors.append(base)
+        if len(mirrors) >= max_mirrors:
+            break
+    print(f"  vpngate mirrors discovered: {len(mirrors)}")
+
+    def get(base: str) -> list[dict]:
+        try:
+            got = _vpngate_csv(http_get(f"{base}/api/iphone/", timeout=25), limit)
+            print(f"  {len(got):6d}  {base}/api/iphone/ (OpenVPN mirror)")
+            return got
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! mirror {base}: {e}")
+            return []
+
+    out: list[dict] = []
+    if mirrors:
+        with ThreadPoolExecutor(min(8, len(mirrors))) as pool:
+            for got in pool.map(get, mirrors):
+                out += got
+    return out
+
+
+_POOL_CONFIG_RE = re.compile(r"^pool/configs/[A-Za-z0-9._-]+\.json$")
+
+
+def vpngate_pool(url: str, limit: int = 200, max_age_h: float = 6) -> list[dict]:
+    """Rolling 7-day VPN Gate pool (GeorgeXie2333 mirror): keep only servers
+    seen within max_age_h, best probe quality first (vpn verified > tcp
+    reachable > not failed), rare countries before the JP/KR/RU/TH bulk,
+    higher score first, capped at limit."""
+    data = json.loads(http_get(url, timeout=60))
+    servers = data.get("servers") if isinstance(data, dict) else None
+    if not isinstance(servers, list):
+        return []
+    now = datetime.datetime.now(datetime.timezone.utc)
+
+    def age_h(entry: dict) -> float:
+        try:
+            seen = datetime.datetime.fromisoformat(str(entry.get("last_seen_at")).replace("Z", "+00:00"))
+            return (now - seen).total_seconds() / 3600
+        except ValueError:
+            return 1e9
+
+    def quality(entry: dict) -> int:
+        vpn = (entry.get("vpn_probe") or {}).get("status")
+        tcp = (entry.get("tcp_probe") or {}).get("status")
+        if vpn == "verified":
+            return 0
+        if tcp == "reachable":
+            return 1
+        return 3 if vpn == "failed" or tcp == "unreachable" else 2
+
+    def score(entry: dict) -> int:
+        try:
+            return int(float(entry.get("score") or 0))
+        except (TypeError, ValueError):
+            return 0
+
+    fresh = [e for e in servers if isinstance(e, dict) and age_h(e) <= max_age_h
+             and _POOL_CONFIG_RE.match(str((e.get("config") or {}).get("path") or ""))]
+    # Round-robin within each quality tier, rarest country first, so the cap
+    # keeps country diversity instead of filling up with JP/KR.
+    selected: list[dict] = []
+    for tier in range(4):
+        if limit > 0 and len(selected) >= limit:
+            break
+        by_cc: dict[str, list[dict]] = {}
+        for entry in sorted((e for e in fresh if quality(e) == tier), key=lambda e: -score(e)):
+            by_cc.setdefault(_cc(entry.get("country_code")), []).append(entry)
+        order = sorted(by_cc, key=lambda cc: len(by_cc[cc]))
+        depth = 0
+        while order and (limit <= 0 or len(selected) < limit):
+            progressed = False
+            for cc in order:
+                if depth < len(by_cc[cc]) and (limit <= 0 or len(selected) < limit):
+                    selected.append(by_cc[cc][depth])
+                    progressed = True
+            depth += 1
+            if not progressed:
+                break
+    base = url.rsplit("/pool/", 1)[0]
+
+    def get(entry: dict) -> dict | None:
+        path = str((entry.get("config") or {}).get("path") or "")
+        if not _POOL_CONFIG_RE.match(path):
+            return None
+        try:
+            cfg = json.loads(http_get(f"{base}/{path}", timeout=25))
+            ovpn = base64.b64decode(cfg.get("openvpn_config_base64") or "").decode("utf-8", "ignore")
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! pool config {path}: {e}")
+            return None
+        if "remote " not in ovpn:
+            return None
+        return _ovpn_node(ovpn, _cc(entry.get("country_code")),
+                          str(entry.get("ip") or "").strip(), score(entry))
+
+    out: list[dict] = []
+    if selected:
+        with ThreadPoolExecutor(16) as pool:
+            out = [n for n in pool.map(get, selected) if n]
+    print(f"  pool: {len(fresh)} fresh (<= {max_age_h}h), selected {len(selected)}, "
+          f"usable {len(out)} in {len({n['country_hint'] for n in out})} countries")
+    return out
+
+
+def dedupe_ovpn(nodes: list[dict]) -> list[dict]:
+    """One node per remote host:port/proto (same server from several sources
+    would otherwise be tested repeatedly); keep the highest score."""
+    best: dict[tuple[str, int, str], dict] = {}
+    rest: list[dict] = []
+    for node in nodes:
+        remote = _remote(node.get("ovpn") or "")
+        if not remote:
+            rest.append(node)
+            continue
+        key = (remote[0].lower(), remote[1], remote[2])
+        if key not in best or (node.get("score") or 0) > (best[key].get("score") or 0):
+            best[key] = node
+    return list(best.values()) + rest
 
 
 def ovpn_url(url: str) -> list[dict]:

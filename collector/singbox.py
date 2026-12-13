@@ -137,7 +137,11 @@ def _curl(port: int, timeout: int) -> dict | None:
         latency = int(float(info.get("__TIME", "0")) * 1000)
     except ValueError:
         latency = 0
-    return {"country": info.get("loc", "ZZ").upper(), "exit_ip": info.get("ip", ""), "latency": latency}
+    # loc comes through the node under test; only accept a real ISO code
+    # (rejects spoofed values like "WARP"/"MINE")
+    loc = info.get("loc", "ZZ").strip().upper()
+    return {"country": loc if re.fullmatch(r"[A-Z]{2}", loc) else "ZZ",
+            "exit_ip": info.get("ip", ""), "latency": latency}
 
 
 def test(nodes: list[dict], batch: int = 400, concurrency: int = 128, timeout: int = 10,

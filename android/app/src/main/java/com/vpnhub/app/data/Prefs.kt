@@ -97,6 +97,11 @@ object Prefs {
         get() = sp.getString("nodes_url", null)?.takeIf { it.isNotBlank() } ?: BuildConfig.NODES_URL
         set(v) = sp.edit().putString("nodes_url", v.trim()).apply()
 
+    /** "<url>|<etag>" of the last downloaded node list, for conditional (304) refreshes. */
+    var nodesEtag: String
+        get() = sp.getString("nodes_etag", "") ?: ""
+        set(v) = sp.edit().putString("nodes_etag", v).apply()
+
     var autoUpdate: Boolean
         get() = sp.getBoolean("auto_update", true)
         set(v) = sp.edit().putBoolean("auto_update", v).apply()
