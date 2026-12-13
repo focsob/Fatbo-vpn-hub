@@ -150,15 +150,6 @@ fun MainScreen(
     val shownCountries = remember(byCountry, countryQuery) {
         byCountry.filter { Countries.matches(it.first, countryQuery) }
     }
-    // counts for the JP / KR / residential quick-select chips
-    val (jpCount, krCount, residentialCount) = remember(byCountry, visible) {
-        Triple(
-            byCountry.firstOrNull { it.first == "JP" }?.second?.size ?: 0,
-            byCountry.firstOrNull { it.first == "KR" }?.second?.size ?: 0,
-            visible.count { it.ipType == "residential" },
-        )
-    }
-
     fun select(s: Selection) {
         Prefs.select(s)
         onSelectionChanged()
@@ -337,44 +328,6 @@ fun MainScreen(
                     onClick = { select(Selection.Country("WARP")) },
                 )
                 HorizontalDivider()
-            }
-            if (jpCount > 0 || krCount > 0 || residentialCount > 0) {
-                item {
-                    Row(
-                        Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 4.dp),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text("快捷", style = MaterialTheme.typography.labelMedium)
-                        if (jpCount > 0) {
-                            FilterChip(
-                                selected = selection == Selection.Country("JP"),
-                                onClick = { select(Selection.Country("JP")) },
-                                label = { Text("${Countries.flag("JP")} 日本 JP · $jpCount") },
-                            )
-                        }
-                        if (krCount > 0) {
-                            FilterChip(
-                                selected = selection == Selection.Country("KR"),
-                                onClick = { select(Selection.Country("KR")) },
-                                label = { Text("${Countries.flag("KR")} 韓國 KR · $krCount") },
-                            )
-                        }
-                        if (residentialCount > 0 || ipTypes == setOf("residential")) {
-                            val residentialOnly = ipTypes == setOf("residential")
-                            FilterChip(
-                                selected = residentialOnly,
-                                onClick = {
-                                    Prefs.setIpTypes(
-                                        if (residentialOnly) IpTypes.all.toSet() else setOf("residential"),
-                                    )
-                                    onSelectionChanged()
-                                },
-                                label = { Text("🏠 只看住宅 · $residentialCount") },
-                            )
-                        }
-                    }
-                }
             }
             if (list == null) {
                 item {
