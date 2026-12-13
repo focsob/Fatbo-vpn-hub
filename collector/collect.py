@@ -309,7 +309,11 @@ def annotate_ip_types(nodes: list[dict]) -> None:
         if n.get("warp"):
             n["ip_type"], n["isp"] = "dc", "Cloudflare WARP"
     todo = [n["exit_ip"] for n in nodes if n.get("exit_ip") and "ip_type" not in n]
-    info = iptype.classify(todo)
+    # VPN Gate volunteers run servers on home/office lines: hint iptype so
+    # they classify residential (hosting/DC checks still win inside).
+    hints = {n["exit_ip"]: "vpngate" for n in nodes
+             if n.get("exit_ip") and n.get("protocol") == "openvpn" and n.get("ovpn")}
+    info = iptype.classify(todo, hints)
     for n in nodes:
         got = info.get(n.get("exit_ip", ""), {})
         if "ip_type" not in n:
