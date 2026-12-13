@@ -6,3 +6,10 @@ android/app/libs/*.aar
 out/
 __pycache__/
 collector/Country.mmdb
+
+# Signing keys must NEVER be committed (public repo) — see secrets instructions
+*.keystore
+*.jks
+*.p12
+*.pfx
+keystore.properties

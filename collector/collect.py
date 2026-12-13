@@ -528,6 +528,20 @@ def phase_publish(work: str, out: str) -> None:
     stats["warp_chain"] = dict(Counter(n["warp_cc"] for n in final if n.get("warp_cc")))
     if not final:
         sys.exit("no working nodes; keeping the previous list")
+    # Regression guard: refuse to publish a collapsed list over a healthy one.
+    if ENV("FORCE_PUBLISH") != "1":
+        try:
+            import urllib.request
+            req = urllib.request.Request(
+                "https://raw.githubusercontent.com/focsob/Fatbo-vpn-hub/nodes/nodes.json",
+                headers={"User-Agent": "vpn-hub-guard"})
+            prev = json.loads(urllib.request.urlopen(req, timeout=20).read()).get("count", 0)
+            if prev > 100 and len(final) < prev * 0.5:
+                sys.exit(f"regression guard: {len(final)} < 50% of previous {prev}; keeping previous list")
+        except SystemExit:
+            raise
+        except Exception as e:
+            print(f"  regression guard skipped ({e})")
     write_output(final, out, stats)
     print(f"== wrote {len(final)} nodes in {len({n['country'] for n in final})} countries -> {out}")
 

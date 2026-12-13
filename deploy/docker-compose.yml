@@ -1,0 +1,8 @@
+services:
+  headscale:
+    image: headscale/headscale:latest
+    restart: unless-stopped
+    command: serve
+    ports: ["8443:8080", "3478:3478/udp"]
+    volumes: ["./headscale:/etc/headscale", "hs-data:/var/lib/headscale"]
+volumes: { hs-data: {} }

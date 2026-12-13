@@ -11,6 +11,51 @@ val buildNumber = ((project.findProperty("buildNumber") as String?) ?: "1").toIn
 // owner/repo used to check GitHub Releases for app updates
 val repoSlug = (project.findProperty("repoSlug") as String?) ?: ""
 
+// Release signing comes ONLY from the environment (CI secrets / local shell).
+// The keystore itself must never be committed to this (public) repo.
+//   KEYSTORE_PATH      path to the .keystore file (absolute recommended)
+//   KEYSTORE_PASSWORD  keystore password
+//   KEY_ALIAS          key alias inside the keystore
+//   KEY_PASSWORD       key password
+// All four set  -> release builds are signed with that key.
+// None set      -> fall back to the auto-generated DEBUG key, with a loud
+//                  warning (local dev only; such an APK cannot update a
+//                  release-signed install, and CI refuses to publish one).
+// Some set      -> hard error, so a typo'd secret name can't silently
+//                  downgrade a release build to debug signing.
+val signingEnv = listOf("KEYSTORE_PATH", "KEYSTORE_PASSWORD", "KEY_ALIAS", "KEY_PASSWORD")
+    .associateWith { System.getenv(it)?.takeIf { v -> v.isNotBlank() } }
+val hasReleaseSigning = signingEnv.values.all { it != null }
+if (!hasReleaseSigning && signingEnv.values.any { it != null }) {
+    val missing = signingEnv.filterValues { it == null }.keys.joinToString(", ")
+    throw GradleException(
+        "Partial release-signing configuration: missing env var(s): $missing. " +
+            "Set all of KEYSTORE_PATH, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD, " +
+            "or none of them to use debug signing."
+    )
+}
+if (hasReleaseSigning && !file(signingEnv.getValue("KEYSTORE_PATH")!!).isFile) {
+    throw GradleException(
+        "KEYSTORE_PATH does not point to an existing file: ${signingEnv.getValue("KEYSTORE_PATH")}"
+    )
+}
+if (!hasReleaseSigning && System.getenv("CI") == "true") {
+    // Never let CI publish a debug-signed APK as a release, even if the
+    // workflow/secrets setup hasn't been applied yet.
+    throw GradleException(
+        "Release signing secrets are not configured in CI " +
+            "(KEYSTORE_PATH, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD). " +
+            "Refusing to build a debug-signed release APK."
+    )
+}
+if (!hasReleaseSigning) {
+    logger.warn(
+        "WARNING: KEYSTORE_PATH/KEYSTORE_PASSWORD/KEY_ALIAS/KEY_PASSWORD are not set. " +
+            "Falling back to DEBUG signing. This APK is for local testing only and " +
+            "will NOT install as an update over a release-signed build."
+    )
+}
+
 android {
     namespace = "com.vpnhub.app"
     compileSdk = 36
@@ -29,12 +74,13 @@ android {
     }
 
     signingConfigs {
-        create("release") {
-            // Fixed key so new builds install over old ones. Replace via secrets if you prefer.
-            storeFile = file("vpnhub.keystore")
-            storePassword = System.getenv("KEYSTORE_PASSWORD") ?: "vpnhub-keystore"
-            keyAlias = System.getenv("KEY_ALIAS") ?: "vpnhub"
-            keyPassword = System.getenv("KEY_PASSWORD") ?: "vpnhub-keystore"
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(signingEnv.getValue("KEYSTORE_PATH")!!)
+                storePassword = signingEnv.getValue("KEYSTORE_PASSWORD")
+                keyAlias = signingEnv.getValue("KEY_ALIAS")
+                keyPassword = signingEnv.getValue("KEY_PASSWORD")
+            }
         }
     }
 
@@ -43,10 +89,14 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("release")
+            // Debug fallback only when no signing secrets are configured at
+            // all (see warning above); CI fails earlier if secrets are absent.
+            signingConfig = signingConfigs.getByName(if (hasReleaseSigning) "release" else "debug")
         }
         debug {
-            signingConfig = signingConfigs.getByName("release")
+            // Default auto-generated debug key. (Previously debug builds were
+            // signed with the release key, which is why the keystore ended up
+            // in the repo; that is no longer the case.)
         }
     }
 

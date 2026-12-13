@@ -176,6 +176,25 @@ object Prefs {
         set(v) = sp.edit().putBoolean("fragment", v).apply()
 
     /** In VPN mode, bind the extra proxy port on all interfaces so hotspot devices can use it. */
+    /** Share this device as a node. Default ON per owner decision, but inactive until consent + endpoint set. */
+    var shareDevice: Boolean
+        get() = sp.getBoolean("share_device", true)
+        set(v) = sp.edit().putBoolean("share_device", v).apply()
+    var shareConsented: Boolean
+        get() = sp.getBoolean("share_consented", false)
+        set(v) = sp.edit().putBoolean("share_consented", v).apply()
+    var shareWifiOnly: Boolean
+        get() = sp.getBoolean("share_wifi_only", true)
+        set(v) = sp.edit().putBoolean("share_wifi_only", v).apply()
+    var shareDailyCapGb: Int
+        get() = sp.getInt("share_daily_cap_gb", 2)
+        set(v) = sp.edit().putInt("share_daily_cap_gb", v).apply()
+    var shareEndpoint: String
+        get() = sp.getString("share_endpoint", "") ?: ""
+        set(v) = sp.edit().putString("share_endpoint", v).apply()
+    /** Effective sharing: consent + endpoint required, otherwise disabled. */
+    val sharingActive: Boolean get() = shareDevice && shareConsented && shareEndpoint.isNotBlank()
+
     var hotspotShare: Boolean
         get() = sp.getBoolean("hotspot_share", false)
         set(v) = sp.edit().putBoolean("hotspot_share", v).apply()

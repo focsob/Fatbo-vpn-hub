@@ -36,12 +36,22 @@ object ConfigBuilder {
         data class Proxy(val port: Int, val allowLan: Boolean) : Inbound()
     }
 
+    /** Reject node configs that could leak traffic outside the proxy (red-team fix). */
+    private fun safeConfig(n: Node): Boolean {
+        val c = n.config ?: return false
+        val type = c["type"]?.toString()?.trim('"')?.lowercase() ?: return false
+        if (type in setOf("direct", "block", "dns", "selector", "urltest", "freedom")) return false
+        if (c.containsKey("detour")) return false
+        if (n.protocol.lowercase() in setOf("direct", "block")) return false
+        return true
+    }
+
     private fun usableNodes(list: NodeList?, protocols: Set<String>, ipTypes: Set<String>): List<Node> {
         val dead = LocalPing.dead.value // dropped: this phone could not reach them after the last update
         val fromList = list?.nodes.orEmpty()
-            .filter { it.config != null && it.id !in dead && Protocols.matches(it, protocols) && IpTypes.matches(it, ipTypes) }
+            .filter { it.config != null && safeConfig(it) && it.id !in dead && Protocols.matches(it, protocols) && IpTypes.matches(it, ipTypes) }
         // the user's own nodes are always usable (never filtered or dropped)
-        val priv = PrivateNodes.nodes.value.filter { it.config != null }
+        val priv = PrivateNodes.nodes.value.filter { it.config != null && safeConfig(it) }
         return (priv + fromList)
             // fastest first, using this phone's own measured latency when available
             .sortedBy { LocalPing.latency(it).let { l -> if (l <= 0) Int.MAX_VALUE else l } }
@@ -58,7 +68,8 @@ object ConfigBuilder {
      */
     private fun autoGroup(nodes: List<Node>, groupSize: Int): List<Node> {
         val stable = nodes.filterNot { it.protocol in FLAKY }
-        return (if (stable.size >= 3) stable else nodes).take(groupSize)
+        if (stable.isEmpty()) return emptyList() // fail closed: never auto-pick plaintext
+        return stable.take(groupSize)
     }
 
     fun plan(
