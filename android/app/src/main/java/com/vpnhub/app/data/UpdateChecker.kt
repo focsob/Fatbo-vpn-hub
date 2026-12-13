@@ -11,7 +11,7 @@ import java.net.URL
 /** Checks GitHub Releases for a newer APK when the app is opened. */
 object UpdateChecker {
 
-    data class Update(val tag: String, val name: String, val notes: String, val apkUrl: String, val pageUrl: String)
+    data class Update(val tag: String, val name: String, val notes: String, val apkUrl: String, val pageUrl: String, val digest: String = "", val size: Long = 0)
 
     @Serializable
     private data class Release(
@@ -26,6 +26,8 @@ object UpdateChecker {
     private data class Asset(
         val name: String = "",
         @SerialName("browser_download_url") val url: String = "",
+        val digest: String? = null,
+        val size: Long = 0,
     )
 
     /** Release tags are "apk-<build number>"; the build number is also this app's versionCode. */
@@ -50,6 +52,8 @@ object UpdateChecker {
                     notes = cleanNotes(release.body.orEmpty()),
                     apkUrl = apk.url,
                     pageUrl = release.htmlUrl,
+                    digest = apk.digest.orEmpty(),
+                    size = apk.size,
                 )
             } finally {
                 conn.disconnect()

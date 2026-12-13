@@ -50,6 +50,7 @@ fun SettingsDialog(
 ) {
     var url by remember { mutableStateOf(Prefs.nodesUrl) }
     var auto by remember { mutableStateOf(Prefs.autoUpdate) }
+    var autoApp by remember { mutableStateOf(Prefs.autoAppUpdate) }
     var size by remember { mutableStateOf(Prefs.groupSize.toString()) }
     var mode by remember { mutableStateOf(Prefs.mode) }
     var port by remember { mutableStateOf(Prefs.proxyPort.toString()) }
@@ -199,6 +200,10 @@ fun SettingsDialog(
                     Text("每小時自動更新節點", Modifier.weight(1f))
                     Switch(checked = auto, onCheckedChange = { auto = it })
                 }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("自動更新 App（零掣）", Modifier.weight(1f))
+                    Switch(checked = autoApp, onCheckedChange = { autoApp = it })
+                }
             }
         },
         confirmButton = {
@@ -215,6 +220,7 @@ fun SettingsDialog(
                         (portValid && portValue != Prefs.proxyPort)
                     Prefs.nodesUrl = url
                     Prefs.autoUpdate = auto
+                    Prefs.autoAppUpdate = autoApp
                     size.toIntOrNull()?.let { Prefs.groupSize = it }
                     Prefs.mode = mode
                     if (portValid) Prefs.proxyPort = portValue!!

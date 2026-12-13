@@ -102,6 +102,19 @@ object Prefs {
         get() = sp.getString("nodes_etag", "") ?: ""
         set(v) = sp.edit().putString("nodes_etag", v).apply()
 
+    /** Zero-tap app self-update on launch / in background (default on). */
+    var autoAppUpdate: Boolean
+        get() = sp.getBoolean("auto_app_update", true)
+        set(v) = sp.edit().putBoolean("auto_app_update", v).apply()
+
+    var failedUpdateTag: String
+        get() = sp.getString("failed_update_tag", "") ?: ""
+        set(v) = sp.edit().putString("failed_update_tag", v).apply()
+
+    var failedUpdateAt: Long
+        get() = sp.getLong("failed_update_at", 0L)
+        set(v) = sp.edit().putLong("failed_update_at", v).apply()
+
     var autoUpdate: Boolean
         get() = sp.getBoolean("auto_update", true)
         set(v) = sp.edit().putBoolean("auto_update", v).apply()

@@ -18,6 +18,7 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
 
     override suspend fun doWork(): Result {
         if (!Prefs.autoUpdate) return Result.success()
+        runCatching { AutoUpdater.checkAndInstall(applicationContext, background = true) }
         val result = NodeRepository.refresh()
         if (result.isSuccess && VpnState.status.value == VpnState.Status.Connected) {
             VpnController.reload(applicationContext)

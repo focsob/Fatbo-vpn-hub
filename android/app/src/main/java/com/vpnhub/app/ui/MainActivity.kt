@@ -12,7 +12,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.lifecycleScope
 import com.vpnhub.app.data.NodeRepository
 import com.vpnhub.app.data.Prefs
-import com.vpnhub.app.data.UpdateChecker
+import com.vpnhub.app.data.AutoUpdater
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.layout.heightIn
@@ -33,7 +33,6 @@ import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
 
-    private var update by mutableStateOf<UpdateChecker.Update?>(null)
 
     private val vpnPermission = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == RESULT_OK) {
@@ -62,41 +61,18 @@ class MainActivity : ComponentActivity() {
                     onSettingsSaved = ::applySettings,
                     onSelectionChanged = { VpnController.reload(this) },
                 )
-                update?.let { u ->
-                    AlertDialog(
-                        onDismissRequest = { update = null },
-                        title = { Text("有新版本：${u.name}") },
-                        text = {
-                            Text(
-                                u.notes.ifBlank { "有新版本可以下載。" },
-                                Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState()),
-                            )
-                        },
-                        confirmButton = {
-                            TextButton(onClick = {
-                                update = null
-                                // the browser downloads the APK; opening it installs over the current version
-                                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(u.apkUrl)))
-                            }) { Text("下載更新") }
-                        },
-                        dismissButton = {
-                            TextButton(onClick = {
-                                Prefs.skippedUpdate = u.tag
-                                update = null
-                            }) { Text("略過呢個版本") }
-                        },
-                    )
-                }
             }
         }
     }
 
     override fun onStart() {
         super.onStart()
-        // check GitHub Releases every time the app is opened
+        // Zero-tap self-update: check, download, verify and install in the
+        // background every time the app is opened. The system only shows a
+        // confirmation the first time (or if it refuses a silent install).
         lifecycleScope.launch {
-            val found = UpdateChecker.check()
-            if (found != null && found.tag != Prefs.skippedUpdate) update = found
+            val status = AutoUpdater.checkAndInstall(this@MainActivity)
+            if (status.startsWith("installing")) toast("正在自動更新…")
         }
     }
 
