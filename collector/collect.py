@@ -5,6 +5,10 @@ Output (in --out):
   nodes.json          everything the Android app needs
   sub/<CC>.txt        base64 subscription per country (works in v2rayNG / NekoBox / sing-box etc.)
   sub/all.txt         base64 subscription with every working node
+  sub/residential.txt base64, residential/isp exits only (all countries)
+  sub/<CC>-residential.txt  same, per country
+  vpngate-residential.yaml  Mihomo (OpenVPN) residential/isp, every country
+  vpngate-jp-kr.yaml / vpngate-jp.yaml / vpngate-kr.yaml  JP/KR subsets
   README.md           summary table
 """
 
@@ -28,19 +32,36 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import clash  # noqa: E402
 import extra  # noqa: E402
 import iptype  # noqa: E402
+import mihomo  # noqa: E402
 import singbox  # noqa: E402
 from parse import clean_link, extract_links, node_key, parse_link  # noqa: E402
 
 ENV = os.environ.get
 MAX_PER_PROTOCOL = int(ENV("MAX_PER_PROTOCOL", "1000000"))  # no sampling: test everything reachable
-PER_COUNTRY = int(ENV("PER_COUNTRY", "1000"))
-PER_EXIT_IP = int(ENV("PER_EXIT_IP", "3"))
-VPNGATE_LIMIT = int(ENV("VPNGATE_LIMIT", "1000"))  # VPN Gate: test every server the API lists
+# No caps by default: include every node that can possibly be included.
+# (Tradeoff: nodes.json grows; set these env vars to re-cap if it ever hurts.)
+PER_COUNTRY = int(ENV("PER_COUNTRY", "1000000"))
+PER_EXIT_IP = int(ENV("PER_EXIT_IP", "1000000"))
+# VPN Gate: 0 = every server the API lists, all countries, no filtering.
+# The API currently returns ~100 rows, which the single existing "ovpn"
+# workflow runner tests in about one batch (batch 100, warmup 20s + 2x20s
+# probes, worst ~110s per batch), well inside the 20-minute job timeout.
+# OVPN_SHARDS therefore defaults to 1 so no workflow-file change is needed:
+# prepare writes shard-ovpn.json, matching the existing matrix entry. If the
+# API ever returns thousands, either set VPNGATE_LIMIT to keep only the
+# best-scored, or raise OVPN_SHARDS together with ovpnN matrix entries in
+# the workflow (prepare then writes shard-ovpn0.json, shard-ovpn1.json, ...).
+VPNGATE_LIMIT = int(ENV("VPNGATE_LIMIT", "0"))
+OVPN_SHARDS = int(ENV("OVPN_SHARDS", "1"))  # parallel OpenVPN test runners
 TEST_TIMEOUT = int(ENV("TEST_TIMEOUT", "10"))
 TEST_CONCURRENCY = int(ENV("TEST_CONCURRENCY", "128"))
 TCP_PROTOCOLS = {"vless", "vmess", "trojan", "shadowsocks", "anytls", "naive", "socks", "http", "snell", "ssh"}
-# Countries to collect as many nodes as possible for: every candidate whose server IP is located there gets tested
-PRIORITY_COUNTRIES = {c.strip().upper() for c in ENV("PRIORITY_COUNTRIES", "PH,IN,TR,AR,KZ").split(",") if c.strip()}
+# Countries to collect as many nodes as possible for: every candidate whose server IP is located there gets tested.
+# JP/KR are always priority (residential-IP focus) and are unioned in code, so
+# they stay priority even when the workflow env PRIORITY_COUNTRIES lists only
+# the other countries; the env var still adds any further countries.
+PRIORITY_COUNTRIES = {c.strip().upper() for c in ENV(
+    "PRIORITY_COUNTRIES", "PH,IN,TR,AR,KZ,KH,BT,MO").split(",") if c.strip()} | {"JP", "KR"}
 PRIORITY_MAX = int(ENV("PRIORITY_MAX", "1000000"))
 SHARDS = int(ENV("SHARDS", "12"))
 # node -> WARP chain tests: protocols that can carry WireGuard's UDP, and how many to try per shard
@@ -127,7 +148,7 @@ def fetch_all(sources: list[tuple[str, str]]) -> tuple[list[dict], list[dict], l
     for kind, val in sources:
         try:
             if kind == "vpngate":
-                got = extra.vpngate(val, VPNGATE_LIMIT, PRIORITY_COUNTRIES)
+                got = extra.vpngate(val, VPNGATE_LIMIT)  # all countries, uncapped by default
                 print(f"  {len(got):6d}  {val} (OpenVPN)")
                 ovpn += got
             elif kind == "ovpn":
@@ -316,6 +337,11 @@ def write_output(nodes: list[dict], out_dir: str, stats: dict) -> None:
     countries = {cc: {"count": len(v), "best": min(x["latency"] for x in v),
                       "protocols": dict(Counter(x["protocol"] for x in v)),
                       "ip_types": dict(Counter(x["ip_type"] for x in v))} for cc, v in by_cc.items()}
+    stats["by_country_ip_type"] = {
+        cc: dict(Counter(x["ip_type"] for x in items)) for cc, items in sorted(by_cc.items())}
+    stats["residential"] = sum(1 for r in records if r["ip_type"] in ("residential", "isp"))
+    stats["residential_by_country"] = dict(sorted(
+        Counter(r["country"] for r in records if r["ip_type"] in ("residential", "isp")).items()))
     data = {"version": 1, "updated": now.isoformat().replace("+00:00", "Z"), "count": len(records),
             "countries": dict(sorted(countries.items(), key=lambda kv: -kv[1]["count"])),
             "stats": stats, "nodes": records}
@@ -329,21 +355,50 @@ def write_output(nodes: list[dict], out_dir: str, stats: dict) -> None:
     def b64(lines):
         return base64.b64encode("\n".join(lines).encode()).decode()
 
-    all_links = []
+    # Residential classification (residential + isp "static residential") is
+    # ADDITIONAL: dc/mobile/unknown nodes stay in the main lists above/below.
+    def is_residential(r):
+        return r["ip_type"] in ("residential", "isp")
+
+    all_links, residential_links = [], []
     for cc, items in by_cc.items():
         links = [x["link"] for x in items if "link" in x]
         if links:
             open(os.path.join(out_dir, "sub", f"{cc}.txt"), "w").write(b64(links))
             all_links += links
+        res_links = [x["link"] for x in items if "link" in x and is_residential(x)]
+        if res_links:
+            open(os.path.join(out_dir, "sub", f"{cc}-residential.txt"), "w").write(b64(res_links))
+            residential_links += res_links
     open(os.path.join(out_dir, "sub", "all.txt"), "w").write(b64(all_links))
+    # note: OpenVPN nodes have no share link; residential OpenVPN is in the YAMLs below
+    open(os.path.join(out_dir, "sub", "residential.txt"), "w").write(b64(residential_links))
+
+    # Mihomo subscriptions: residential/isp VPN Gate OpenVPN, every country,
+    # plus the JP/KR subsets. Per-country url-test groups + overall fallback.
+    pool = mihomo.select(nodes)
+    for fname, countries in (("vpngate-residential.yaml", None),
+                             ("vpngate-jp-kr.yaml", mihomo.COUNTRIES),
+                             ("vpngate-jp.yaml", ("JP",)), ("vpngate-kr.yaml", ("KR",))):
+        sub = pool if countries is None else {cc: pool[cc] for cc in countries if cc in pool}
+        if any(sub.values()):
+            open(os.path.join(out_dir, fname), "w", encoding="utf-8").write(mihomo.render(sub))
+    print("== mihomo residential by country: " +
+          (", ".join(f"{cc} {len(v)}" for cc, v in pool.items()) or "none"))
 
     rows = "\n".join(f"| {cc} | {v['count']} | {v['best']} ms | "
                      f"{', '.join(f'{p} {c}' for p, c in v['protocols'].items())} | "
                      f"{', '.join(f'{p} {c}' for p, c in v['ip_types'].items())} |"
                      for cc, v in data["countries"].items())
     open(os.path.join(out_dir, "README.md"), "w", encoding="utf-8").write(
-        f"# Nodes\n\nUpdated: {data['updated']} · Working: {len(records)}\n\n"
-        f"| Country | Nodes | Best | Protocols | IP type |\n|---|---|---|---|---|\n{rows}\n")
+        f"# Nodes\n\nUpdated: {data['updated']} · Working: {len(records)} · "
+        f"Residential/ISP: {stats['residential']}\n\n"
+        f"| Country | Nodes | Best | Protocols | IP type |\n|---|---|---|---|---|\n{rows}\n\n"
+        f"Residential by country: " +
+        (", ".join(f"{cc} {n}" for cc, n in stats["residential_by_country"].items()) or "none") +
+        "\n\nFiles: `sub/all.txt`, `sub/<CC>.txt`, `sub/residential.txt`, "
+        "`sub/<CC>-residential.txt`, `vpngate-residential.yaml` (Mihomo, all countries), "
+        "`vpngate-jp-kr.yaml`, `vpngate-jp.yaml`, `vpngate-kr.yaml`.\n")
 
 
 def _dump(obj, path: str) -> None:
@@ -354,6 +409,14 @@ def _dump(obj, path: str) -> None:
 def _load(path: str):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
+
+
+def ovpn_shard_names() -> list[str]:
+    """Shard names prepare writes / test reads. A single shard keeps the
+    legacy name "ovpn" so the existing workflow matrix works unchanged;
+    multiple shards are "ovpn0", "ovpn1", ... and need matching matrix
+    entries in the workflow."""
+    return ["ovpn"] if OVPN_SHARDS <= 1 else [f"ovpn{i}" for i in range(OVPN_SHARDS)]
 
 
 def phase_prepare(sources: list[str], work: str, shards: int) -> None:
@@ -373,9 +436,12 @@ def phase_prepare(sources: list[str], work: str, shards: int) -> None:
     random.shuffle(proxies)  # spread slow / dead-heavy sources evenly across shards
     for i in range(shards):
         _dump(proxies[i::shards], os.path.join(work, f"shard-{i}.json"))
-    _dump(ovpn, os.path.join(work, "shard-ovpn.json"))
+    ovpn = list({node_key(n): n for n in ovpn}.values())  # identical configs tested once
+    for i, name in enumerate(ovpn_shard_names()):
+        _dump(ovpn[i::len(ovpn_shard_names())], os.path.join(work, f"shard-{name}.json"))
     _dump(stats, os.path.join(work, "stats.json"))
-    print(f"== {shards} proxy shards of ~{len(proxies) // max(shards, 1)} + 1 OpenVPN shard of {len(ovpn)}")
+    print(f"== {shards} proxy shards of ~{len(proxies) // max(shards, 1)} + "
+          f"{len(ovpn_shard_names())} OpenVPN shard(s) sharing {len(ovpn)} servers")
 
 
 def phase_test(work: str, shard: str) -> None:
@@ -384,7 +450,7 @@ def phase_test(work: str, shard: str) -> None:
     print(f"== shard {shard}: {len(nodes)} nodes")
     nodes = singbox.validate(nodes)
     print(f"   {len(nodes)} accepted by sing-box")
-    if shard == "ovpn":
+    if shard.startswith("ovpn"):
         # OpenVPN handshakes are slower: smaller batches, warm-up and a retry
         alive = singbox.test(nodes, batch=100, concurrency=50, timeout=20, base_port=40000, warmup=20, retries=2)
     else:
@@ -393,8 +459,8 @@ def phase_test(work: str, shard: str) -> None:
 
     # phone -> node -> WARP: which nodes can carry WARP, and which country WARP then exits in
     pool = extra.load_warp_pool()
-    shard_no = SHARDS if shard == "ovpn" else int(shard)
-    accounts = pool[shard_no::SHARDS + 1]  # each shard gets its own accounts
+    shard_no = SHARDS + int(shard[4:] or 0) if shard.startswith("ovpn") else int(shard)
+    accounts = pool[shard_no::SHARDS + OVPN_SHARDS]  # each shard gets its own accounts
     candidates = [n for n in alive if n["protocol"] in CHAIN_PROTOCOLS]
     # spread the tests over countries (priority countries first), fastest nodes first
     by_cc: dict[str, list[dict]] = defaultdict(list)
@@ -462,7 +528,8 @@ def main() -> None:
         phase_prepare(args.sources, args.work, 1 if args.phase == "all" else args.shards)
     if args.phase == "all":
         phase_test(args.work, "0")
-        phase_test(args.work, "ovpn")
+        for name in ovpn_shard_names():
+            phase_test(args.work, name)
     elif args.phase == "test":
         phase_test(args.work, args.shard)
     if args.phase in ("all", "publish"):

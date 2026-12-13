@@ -29,7 +29,7 @@ def http_get(url: str, timeout: int = 30, limit: int = 40 << 20) -> str:
 _IP_RE = r"(?:\d{1,3}\.){3}\d{1,3}"
 
 
-def scrape_proxies(url: str, scheme: str, timeout: int = 30, cap: int = 3000) -> list[str]:
+def scrape_proxies(url: str, scheme: str, timeout: int = 30, cap: int = 10000) -> list[str]:
     """Best-effort: pull ip:port pairs out of a human proxy-list web page and turn them into
     scheme://ip:port links. Many such sites obfuscate with JavaScript or block datacentre IPs,
     so this often returns little; the collector tests whatever it does find like any other node."""
@@ -178,7 +178,8 @@ def _ovpn_node(text: str, country_hint: str | None, exit_ip: str = "", score: in
             "country_hint": country_hint, "exit_ip_hint": exit_ip, "score": score}
 
 
-def vpngate(url: str, limit: int, priority: set[str] | None = None) -> list[dict]:
+def vpngate(url: str, limit: int = 0) -> list[dict]:
+    """Every VPN Gate server the API lists, all countries (limit<=0 = no cap)."""
     text = http_get(url)
     rows = [ln for ln in text.splitlines() if ln and not ln.startswith("*")]
     if rows and rows[0].startswith("#"):
@@ -195,12 +196,8 @@ def vpngate(url: str, limit: int, priority: set[str] | None = None) -> list[dict
         node = _ovpn_node(ovpn, (row.get("CountryShort") or "ZZ").upper()[:2], (row.get("IP") or "").strip(), score)
         if node:
             out.append(node)
-    out.sort(key=lambda n: -n["score"])
-    priority = priority or set()
-    top = out[:limit]
-    # always keep servers in priority countries, even when their score is low
-    extra = [n for n in out[limit:] if n["country_hint"] in priority]
-    return top + extra
+    out.sort(key=lambda n: -n["score"])  # best first, so a cap (if ever set) keeps the best
+    return out[:limit] if limit > 0 else out
 
 
 def ovpn_url(url: str) -> list[dict]:
