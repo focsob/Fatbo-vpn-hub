@@ -514,14 +514,124 @@ def phase_test(work: str, shard: str) -> None:
     _dump(alive, os.path.join(work, f"alive-{shard}.json"))
 
 
+# --- Publish regression guard -------------------------------------------------
+# Refuse to force-push a collapsed list over a healthy one. The total-count
+# check alone is too weak: the OpenVPN shard carries nearly all JP/KR
+# residential nodes but only ~12% of the total, so losing it (or a broken
+# residential classification) would sail past a total-only guard while the
+# JP/KR/residential subscriptions silently collapse. Each guarded metric
+# therefore gets the same <50%-of-previous rule, but only when the previous
+# base is big enough that halving is a collapse rather than normal churn
+# (small bases swing wildly run to run). FORCE_PUBLISH=1 bypasses everything.
+GUARD_RATIO = 0.5        # current < ratio * previous => collapsed
+GUARD_MIN_BASE = 10      # per-metric minimum previous count to enforce
+GUARD_TOTAL_MIN_BASE = 100  # historical total threshold, kept as-is
+# (metric key, label, minimum previous base)
+GUARD_METRICS = (
+    ("total", "total nodes", GUARD_TOTAL_MIN_BASE),
+    ("residential", "residential total", GUARD_MIN_BASE),
+    ("jp_residential", "JP residential", GUARD_MIN_BASE),
+    ("kr_residential", "KR residential", GUARD_MIN_BASE),
+    ("jp_total", "JP total", GUARD_MIN_BASE),
+    ("kr_total", "KR total", GUARD_MIN_BASE),
+)
+
+
+def _is_residential(node: dict) -> bool:
+    return node.get("ip_type") in ("residential", "isp")
+
+
+def guard_metrics_from_nodes(nodes: list[dict]) -> dict:
+    """Guarded counts for the list about to be published (ip_type annotated)."""
+    return {
+        "total": len(nodes),
+        "residential": sum(1 for n in nodes if _is_residential(n)),
+        "jp_residential": sum(1 for n in nodes if n.get("country") == "JP" and _is_residential(n)),
+        "kr_residential": sum(1 for n in nodes if n.get("country") == "KR" and _is_residential(n)),
+        "jp_total": sum(1 for n in nodes if n.get("country") == "JP"),
+        "kr_total": sum(1 for n in nodes if n.get("country") == "KR"),
+    }
+
+
+def guard_metrics_from_prev(data: dict) -> dict:
+    """Guarded counts from the previously published nodes.json.
+
+    Prefers the summary fields write_output emits (count, countries[CC].count,
+    stats.residential / stats.residential_by_country); falls back to counting
+    the node records so an older/partial file still guards what it can.
+    Missing pieces read as 0, which the minimum-base rule treats as
+    "not enough history to enforce" rather than a collapse.
+    """
+    stats = data.get("stats") or {}
+    res_by_cc = stats.get("residential_by_country") or {}
+    countries = data.get("countries") or {}
+    nodes = data.get("nodes") or []
+    from_nodes = guard_metrics_from_nodes(nodes) if nodes else {}
+
+    def pick(value, key):
+        return value if isinstance(value, (int, float)) else from_nodes.get(key, 0)
+
+    return {
+        "total": pick(data.get("count"), "total"),
+        "residential": pick(stats.get("residential"), "residential"),
+        "jp_residential": pick(res_by_cc.get("JP"), "jp_residential"),
+        "kr_residential": pick(res_by_cc.get("KR"), "kr_residential"),
+        "jp_total": pick((countries.get("JP") or {}).get("count"), "jp_total"),
+        "kr_total": pick((countries.get("KR") or {}).get("count"), "kr_total"),
+    }
+
+
+def regression_guard_violations(current: dict, previous: dict | None,
+                                force: bool = False) -> list[str]:
+    """Pure guard decision: human-readable violations, empty list = publish.
+
+    previous=None (fetch failed / no history) and force=True both publish:
+    the guard must never stall updates on its own infrastructure failure.
+    """
+    if force or not previous:
+        return []
+    out = []
+    for key, label, min_base in GUARD_METRICS:
+        prev = previous.get(key, 0) or 0
+        cur = current.get(key, 0) or 0
+        # total keeps its historical strict ">" base check; the rest use ">=".
+        base_ok = prev > min_base if key == "total" else prev >= min_base
+        if base_ok and cur < prev * GUARD_RATIO:
+            out.append(f"{label}: {cur} < {GUARD_RATIO:.0%} of previous {prev}")
+    return out
+
+
+def missing_ovpn_alive(found_basenames, shard_names: list[str]) -> list[str]:
+    """Expected OpenVPN alive-result files that are absent entirely.
+
+    phase_test always writes alive-<shard>.json (an empty list when nothing
+    survived), so a missing file means the shard job died before uploading —
+    never a normal path. A present-but-empty file is NOT flagged here; the
+    count guards above judge its consequences.
+    """
+    found = set(found_basenames)
+    return [f"alive-{name}.json" for name in shard_names
+            if f"alive-{name}.json" not in found]
+
+
 def phase_publish(work: str, out: str) -> None:
     """Merge shard results, classify IP types and write the published files."""
     import glob
+    force = ENV("FORCE_PUBLISH") == "1"
     alive: list[dict] = []
-    for path in sorted(glob.glob(os.path.join(work, "**", "alive-*.json"), recursive=True)):
+    alive_paths = sorted(glob.glob(os.path.join(work, "**", "alive-*.json"), recursive=True))
+    for path in alive_paths:
         part = _load(path)
         print(f"  {len(part):6d}  {os.path.basename(path)}")
         alive += part
+    # A missing OpenVPN result file means that shard never reported; its
+    # JP/KR residential nodes would silently vanish from the subscriptions.
+    missing = missing_ovpn_alive([os.path.basename(p) for p in alive_paths],
+                                 ovpn_shard_names())
+    if missing and not force:
+        sys.exit(f"regression guard: missing OpenVPN result file(s) {', '.join(missing)} "
+                 f"(shard job failed?); keeping previous list. "
+                 f"Set FORCE_PUBLISH=1 to publish anyway")
     stats_files = glob.glob(os.path.join(work, "**", "stats.json"), recursive=True)
     stats = _load(stats_files[0]) if stats_files else {}
     final = finalize(alive)
@@ -533,19 +643,25 @@ def phase_publish(work: str, out: str) -> None:
     if not final:
         sys.exit("no working nodes; keeping the previous list")
     # Regression guard: refuse to publish a collapsed list over a healthy one.
-    if ENV("FORCE_PUBLISH") != "1":
+    if not force:
+        previous = None
         try:
             import urllib.request
             req = urllib.request.Request(
                 "https://raw.githubusercontent.com/focsob/Fatbo-vpn-hub/nodes/nodes.json",
                 headers={"User-Agent": "vpn-hub-guard"})
-            prev = json.loads(urllib.request.urlopen(req, timeout=20).read()).get("count", 0)
-            if prev > 100 and len(final) < prev * 0.5:
-                sys.exit(f"regression guard: {len(final)} < 50% of previous {prev}; keeping previous list")
-        except SystemExit:
-            raise
+            previous = guard_metrics_from_prev(
+                json.loads(urllib.request.urlopen(req, timeout=20).read()))
         except Exception as e:
-            print(f"  regression guard skipped ({e})")
+            # Fail open on purpose: a fetch hiccup must not stall hourly
+            # updates — but say so loudly, the guard is blind this run.
+            print(f"  WARNING: regression guard skipped, previous list "
+                  f"unavailable ({e}); publishing unguarded")
+        violations = regression_guard_violations(
+            guard_metrics_from_nodes(final), previous, force=force)
+        if violations:
+            sys.exit("regression guard: " + "; ".join(violations) +
+                     "; keeping previous list. Set FORCE_PUBLISH=1 to publish anyway")
     write_output(final, out, stats)
     print(f"== wrote {len(final)} nodes in {len({n['country'] for n in final})} countries -> {out}")
 
