@@ -1,0 +1,849 @@
+== fetch
+    7510  https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt
+  ! https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_Sub.txt: HTTP Error 404: Not Found
+  ! https://raw.githubusercontent.com/ebrasha/free-v2ray-public-list/main/all_extracted_configs.txt: HTTP Error 404: Not Found
+    3911  https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/base64/all_sub.txt
+     188  https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/filtered/subs/hysteria2.txt
+   19757  https://raw.githubusercontent.com/Leon406/SubCrawler/main/sub/share/vless
+     336  https://raw.githubusercontent.com/Leon406/SubCrawler/main/sub/share/v2
+      54  https://raw.githubusercontent.com/Leon406/SubCrawler/main/sub/share/tr
+       5  https://raw.githubusercontent.com/Leon406/SubCrawler/main/sub/share/hysteria2
+      61  https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/airport_sub_merge.txt
+     143  https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list_raw.txt
+     150  https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_RAW.txt
+     407  https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt
+      20  https://raw.githubusercontent.com/Pawdroid/Free-servers/main/static/sub_en
+      56  https://raw.githubusercontent.com/aiboboxx/v2rayfree/main/sub
+     178  https://raw.githubusercontent.com/mfuu/v2ray/master/sub
+  ! https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/main/Countries/Philippines.txt: HTTP Error 404: Not Found
+      18  https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/main/Countries/India.txt
+  ! https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/main/Countries/Tr.txt: HTTP Error 404: Not Found
+      13  https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/main/Countries/Argentina.txt
+      12  https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/main/Countries/Kazakhstan.txt
+       6  https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/main/configs/Philippines.txt
+      48  https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/main/configs/India.txt
+      43  https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/main/configs/Turkey.txt
+      28  https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/main/configs/Kazakhstan.txt
+       1  https://raw.githubusercontent.com/Danialsamadi/v2go/main/Splitted-By-Country/IN.txt
+  ! https://raw.githubusercontent.com/Danialsamadi/v2go/main/Splitted-By-Country/TR.txt: HTTP Error 404: Not Found
+       4  https://raw.githubusercontent.com/Danialsamadi/v2go/main/Splitted-By-Country/KZ.txt
+  ! https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/splitted-by-country/India.txt: HTTP Error 404: Not Found
+  ! https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/splitted-by-country/Turkey.txt: HTTP Error 404: Not Found
+  ! https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/splitted-by-country/Kazakhstan.txt: HTTP Error 404: Not Found
+    4667  https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge_yaml.yml
+     201  https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity.yml
+     535  https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml
+     305  https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.meta.yml
+  ! https://raw.githubusercontent.com/ebrasha/free-v2ray-public-list/main/separated-protocols/tuic_configs.txt: HTTP Error 404: Not Found
+     239  https://raw.githubusercontent.com/Leon406/SubCrawler/main/sub/share/ss
+   36253  https://raw.githubusercontent.com/10ium/V2ray-Config/main/All_Configs_Sub.txt
+    8715  https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/main/all_configs.txt
+   21271  https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/main/configs/ShadowSocks.txt
+    5770  https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/main/configs/Vmess.txt
+   11118  https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/main/configs/Vless.txt
+    3818  https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/main/configs/Trojan.txt
+    2034  https://raw.githubusercontent.com/Danialsamadi/v2go/main/AllConfigsSub.txt
+       0  https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/Best-Results/sub.txt
+       0  https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/Best-Results/clash.yaml
+   13030  https://raw.githubusercontent.com/Firmfox/Proxify/main/v2ray_configs/separated_by_protocol/mixed.txt
+    1232  https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector_Py/main/sub/Mix/mix.txt
+     284  https://raw.githubusercontent.com/V2RayRoot/V2RayConfig/main/Config/shadowsocks.txt
+     246  https://raw.githubusercontent.com/V2RayRoot/V2RayConfig/main/Config/vless.txt
+    1765  https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/all.txt
+     435  https://raw.githubusercontent.com/Mosifree/-FREE2CONFIG/main/Clash_SS
+     155  https://raw.githubusercontent.com/Mosifree/-FREE2CONFIG/main/Clash_Vmess
+     306  https://raw.githubusercontent.com/Mosifree/-FREE2CONFIG/main/Clash_Reality
+     238  https://raw.githubusercontent.com/Mosifree/-FREE2CONFIG/main/Clash_T%2CH
+      18  https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/working/countries/Cambodia.txt
+       3  https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/working/countries/Bhutan.txt
+      66  https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/working/countries/Macao%20SAR%20China.txt
+     660  https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/working/countries/Philippines.txt
+    7787  https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/all/data.txt
+      39  https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/PH/data.txt
+      56  https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/KH/data.txt
+  ! https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/MO/data.txt: HTTP Error 404: Not Found
+     144  https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/IN/data.txt
+      54  https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/TR/data.txt
+      12  https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/AR/data.txt
+      19  https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/KZ/data.txt
+      22  https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub
+      10  https://raw.githubusercontent.com/vxiaov/free_proxies/main/links.txt
+  ! https://raw.githubusercontent.com/mfuu/v2ray/master/clash.yaml: HTTP Error 404: Not Found
+     547  https://raw.githubusercontent.com/w1770946466/Auto_proxy/main/Long_term_subscription_num
+     584  https://raw.githubusercontent.com/youfoundamin/V2rayCollector/main/mixed_iran.txt
+  ! https://raw.githubusercontent.com/mheidariof/tvc/main/sub.txt: HTTP Error 404: Not Found
+    2969  https://raw.githubusercontent.com/Surfboardv2ray/Proxy-sorter/main/submerge/converted.txt
+     214  https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt
+    7787  https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/socks5/data.txt
+       4  https://raw.githubusercontent.com/roosterkid/openproxylist/main/SOCKS5_RAW.txt
+    1300  https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt
+    4696  https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/http/data.txt
+     148  https://raw.githubusercontent.com/roosterkid/openproxylist/main/HTTPS_RAW.txt
+    1313  https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks5.txt
+      21  https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/socks5.txt
+    1918  https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt
+     528  https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/http.txt
+     476  https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&proxy_format=ipport&format=text&protocol=socks5
+    1060  https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&proxy_format=ipport&format=text&protocol=http
+    7787  https://raw.githubusercontent.com/hookzof/socks5_list/master/proxy.txt
+  185535  https://raw.githubusercontent.com/ErcinDedeoglu/proxies/main/proxies/socks5.txt
+  263877  https://raw.githubusercontent.com/ErcinDedeoglu/proxies/main/proxies/http.txt
+  191225  https://raw.githubusercontent.com/zevtyardt/proxy-list/main/socks5.txt
+  287405  https://raw.githubusercontent.com/zevtyardt/proxy-list/main/http.txt
+      50  https://www.freeproxy.world/
+       0  https://free.geonix.com/en/
+  ! https://www.proxynova.com/proxy-server-list/: HTTP Error 500: Internal Server Error
+      64  https://proxydb.net/
+       7  https://spys.one/en/socks-proxy-list/
+       8  https://spys.one/en/http-proxy-list/
+      95  https://www.vpngate.net/api/iphone/ (OpenVPN)
+  vpngate mirrors discovered: 6
+      96  http://180.198.220.50:64265/api/iphone/ (OpenVPN mirror)
+      98  http://61.85.153.157:20870/api/iphone/ (OpenVPN mirror)
+      98  http://121.161.16.29:35289/api/iphone/ (OpenVPN mirror)
+      97  http://121.149.43.241:56227/api/iphone/ (OpenVPN mirror)
+      96  http://122.135.206.198:49243/api/iphone/ (OpenVPN mirror)
+  ! mirror http://27.95.27.36:42612: <urlopen error timed out>
+     485  https://www.vpngate.net/en/sites.aspx (OpenVPN mirrors)
+      95  https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/main/data/vpngate.csv (OpenVPN)
+      98  https://raw.githubusercontent.com/rainsstory/vpngate-mirror/main/api/iphone/index.html (OpenVPN)
+      97  https://raw.githubusercontent.com/douyuyin123-bit/vpngate-us-mirror/main/vpngate-us.csv (OpenVPN)
+  pool: 759 fresh (<= 6.0h), selected 200, usable 200 in 7 countries
+     200  https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/main/pool/servers.json (OpenVPN pool)
+      52  Cloudflare WARP (WireGuard)
+  OpenVPN de-duplicated by remote: 1070 -> 827
+== 538870 unique proxy nodes, 827 OpenVPN; WARP test pool: 52 accounts
+== locate servers
+  priority candidates by server location: IN 7493, KR 5282, JP 4720, PH 3882, TR 3264, AR 2245, KH 1129, KZ 1076, MO 38, BT 7
+  shadowsocks   6671 others -> testing 6671
+  vmess        8640 others -> testing 8640
+  vless       42540 others -> testing 42540
+  hysteria2     478 others -> testing 478
+  socks      180846 others -> testing 180846
+  trojan       5176 others -> testing 5176
+  tuic            3 others -> testing 3
+  http       265333 others -> testing 265333
+  hysteria        6 others -> testing 6
+  anytls         14 others -> testing 14
+  wireguard      27 others -> testing 27
+  priority countries (AR,BT,IN,JP,KH,KR,KZ,MO,PH,TR): testing 29136
+== reachability prefilter
+   219834 reachable
+== 12 proxy shards of ~18319 + 1 OpenVPN shard(s) sharing 827 servers
+---- work/log-0.txt
+== shard 0: 18320 nodes
+   18315 accepted by sing-box
+  batch 1: 12/400 alive
+  batch 2: 13/400 alive
+  batch 3: 18/400 alive
+  batch 4: 16/400 alive
+  batch 5: 14/400 alive
+  batch 6: 14/400 alive
+  batch 7: 13/400 alive
+  batch 8: 12/400 alive
+  batch 9: 8/400 alive
+  batch 10: 9/400 alive
+  batch 11: 11/400 alive
+  batch 12: 12/400 alive
+  batch 13: 8/400 alive
+  batch 14: 8/400 alive
+  batch 15: 8/400 alive
+  batch 16: 16/400 alive
+  batch 17: 10/400 alive
+  batch 18: 6/400 alive
+  batch 19: 14/400 alive
+  batch 20: 10/400 alive
+  batch 21: 15/400 alive
+  batch 22: 11/400 alive
+  batch 23: 12/400 alive
+  batch 24: 11/400 alive
+  batch 25: 18/400 alive
+  batch 26: 12/400 alive
+  batch 27: 9/400 alive
+  batch 28: 12/400 alive
+  batch 29: 7/400 alive
+  batch 30: 15/400 alive
+  batch 31: 9/400 alive
+  batch 32: 5/400 alive
+  batch 33: 15/400 alive
+  batch 34: 7/400 alive
+  batch 35: 8/400 alive
+  batch 36: 13/400 alive
+  batch 37: 15/400 alive
+  batch 38: 10/400 alive
+  batch 39: 13/400 alive
+  batch 40: 10/400 alive
+  batch 41: 9/400 alive
+  batch 42: 12/400 alive
+  batch 43: 17/400 alive
+  batch 44: 14/400 alive
+  batch 45: 14/400 alive
+Traceback (most recent call last):
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/collect.py", line 696, in <module>
+    main()
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/collect.py", line 689, in main
+    phase_test(args.work, args.shard)
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/collect.py", line 482, in phase_test
+    alive = singbox.test(nodes, concurrency=TEST_CONCURRENCY, timeout=TEST_TIMEOUT)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/singbox.py", line 154, in test
+    base_port = _free_base(base_port, len(group))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/singbox.py", line 122, in _free_base
+    raise RuntimeError("no free port range")
+RuntimeError: no free port range
+---- work/log-1.txt
+== shard 1: 18320 nodes
+   18317 accepted by sing-box
+  batch 1: 14/400 alive
+  batch 2: 7/400 alive
+  batch 3: 9/400 alive
+  batch 4: 5/400 alive
+  batch 5: 9/400 alive
+  batch 6: 9/400 alive
+  batch 7: 7/400 alive
+  batch 8: 8/400 alive
+  batch 9: 8/400 alive
+  batch 10: 10/400 alive
+  batch 11: 9/400 alive
+  batch 12: 14/400 alive
+  batch 13: 11/400 alive
+  batch 14: 8/400 alive
+  batch 15: 12/400 alive
+  batch 16: 5/400 alive
+  batch 17: 13/400 alive
+  batch 18: 12/400 alive
+  batch 19: 9/400 alive
+  batch 20: 2/400 alive
+  batch 21: 6/400 alive
+  batch 22: 11/400 alive
+  batch 23: 13/400 alive
+  batch 24: 5/400 alive
+  batch 25: 15/400 alive
+  batch 26: 7/400 alive
+  batch 27: 1/400 alive
+  batch 28: 15/400 alive
+  batch 29: 11/400 alive
+  batch 30: 11/400 alive
+  batch 31: 7/400 alive
+  batch 32: 12/400 alive
+  batch 33: 13/400 alive
+  batch 34: 8/400 alive
+  batch 35: 9/400 alive
+  batch 36: 14/400 alive
+  batch 37: 7/400 alive
+  batch 38: 16/400 alive
+  batch 39: 13/400 alive
+  batch 40: 8/400 alive
+  batch 41: 9/400 alive
+  batch 42: 12/400 alive
+  batch 43: 13/400 alive
+  batch 44: 9/400 alive
+  batch 45: 16/400 alive
+  batch 46: 6/317 alive
+   448 working
+== WARP chain test: 24 nodes with 4 WARP accounts
+   15 can carry WARP: GB 2, AR 1, KZ 1, TR 1, IN 1, US 1, FR 1, CH 1, ES 1, CA 1, BE 1, AU 1, HK 1, NO 1
+---- work/log-2.txt
+== shard 2: 18320 nodes
+   18316 accepted by sing-box
+  batch 1: 8/400 alive
+  batch 2: 8/400 alive
+  batch 3: 7/400 alive
+  batch 4: 12/400 alive
+  batch 5: 12/400 alive
+  batch 6: 9/400 alive
+  batch 7: 15/400 alive
+  batch 8: 11/400 alive
+  batch 9: 8/400 alive
+  batch 10: 12/400 alive
+  batch 11: 7/400 alive
+  batch 12: 8/400 alive
+  batch 13: 10/400 alive
+  batch 14: 10/400 alive
+  batch 15: 11/400 alive
+  batch 16: 14/400 alive
+  batch 17: 14/400 alive
+  batch 18: 8/400 alive
+  batch 19: 11/400 alive
+  batch 20: 5/400 alive
+  batch 21: 9/400 alive
+  batch 22: 12/400 alive
+  batch 23: 12/400 alive
+  batch 24: 11/400 alive
+  batch 25: 12/400 alive
+  batch 26: 11/400 alive
+  batch 27: 15/400 alive
+  batch 28: 10/400 alive
+  batch 29: 10/400 alive
+  batch 30: 8/400 alive
+  batch 31: 10/400 alive
+  batch 32: 11/400 alive
+  batch 33: 11/400 alive
+  batch 34: 7/400 alive
+  batch 35: 11/400 alive
+  batch 36: 12/400 alive
+  batch 37: 14/400 alive
+  batch 38: 13/400 alive
+  batch 39: 14/400 alive
+  batch 40: 10/400 alive
+  batch 41: 12/400 alive
+  batch 42: 4/400 alive
+  batch 43: 13/400 alive
+  batch 44: 9/400 alive
+  batch 45: 5/400 alive
+  batch 46: 11/316 alive
+   477 working
+== WARP chain test: 24 nodes with 4 WARP accounts
+   15 can carry WARP: JP 1, KZ 1, US 1, DE 1, FR 1, GB 1, CA 1, SG 1, BE 1, IT 1, AT 1, RO 1, IL 1, UA 1, PT 1
+---- work/log-3.txt
+== shard 3: 18320 nodes
+   18318 accepted by sing-box
+  batch 1: 9/400 alive
+  batch 2: 11/400 alive
+  batch 3: 12/400 alive
+  batch 4: 8/400 alive
+  batch 5: 8/400 alive
+  batch 6: 8/400 alive
+  batch 7: 17/400 alive
+  batch 8: 13/400 alive
+  batch 9: 8/400 alive
+  batch 10: 6/400 alive
+  batch 11: 12/400 alive
+  batch 12: 12/400 alive
+  batch 13: 9/400 alive
+  batch 14: 8/400 alive
+  batch 15: 9/400 alive
+  batch 16: 7/400 alive
+  batch 17: 9/400 alive
+  batch 18: 9/400 alive
+  batch 19: 9/400 alive
+  batch 20: 3/400 alive
+  batch 21: 10/400 alive
+  batch 22: 13/400 alive
+  batch 23: 4/400 alive
+  batch 24: 7/400 alive
+  batch 25: 12/400 alive
+  batch 26: 9/400 alive
+  batch 27: 6/400 alive
+  batch 28: 11/400 alive
+  batch 29: 11/400 alive
+  batch 30: 13/400 alive
+  batch 31: 12/400 alive
+  batch 32: 9/400 alive
+  batch 33: 12/400 alive
+  batch 34: 9/400 alive
+  batch 35: 1/400 alive
+  batch 36: 8/400 alive
+  batch 37: 6/400 alive
+  batch 38: 11/400 alive
+  batch 39: 14/400 alive
+  batch 40: 5/400 alive
+  batch 41: 3/400 alive
+  batch 42: 17/400 alive
+  batch 43: 16/400 alive
+  batch 44: 8/400 alive
+  batch 45: 11/400 alive
+  batch 46: 8/318 alive
+   433 working
+== WARP chain test: 24 nodes with 4 WARP accounts
+   16 can carry WARP: JP 1, KR 1, AR 1, KZ 1, FR 1, NL 1, CH 1, CA 1, IT 1, ES 1, BE 1, SE 1, MX 1, ZA 1, PL 1, IE 1
+---- work/log-4.txt
+== shard 4: 18320 nodes
+   18314 accepted by sing-box
+  batch 1: 13/400 alive
+  batch 2: 7/400 alive
+  batch 3: 8/400 alive
+  batch 4: 7/400 alive
+  batch 5: 16/400 alive
+  batch 6: 8/400 alive
+  batch 7: 5/400 alive
+  batch 8: 8/400 alive
+  batch 9: 10/400 alive
+  batch 10: 8/400 alive
+  batch 11: 12/400 alive
+  batch 12: 8/400 alive
+  batch 13: 10/400 alive
+  batch 14: 8/400 alive
+  batch 15: 11/400 alive
+  batch 16: 7/400 alive
+  batch 17: 11/400 alive
+  batch 18: 14/400 alive
+  batch 19: 6/400 alive
+  batch 20: 10/400 alive
+  batch 21: 10/400 alive
+  batch 22: 10/400 alive
+  batch 23: 7/400 alive
+  batch 24: 12/400 alive
+  batch 25: 11/400 alive
+  batch 26: 8/400 alive
+  batch 27: 9/400 alive
+  batch 28: 12/400 alive
+  batch 29: 9/400 alive
+  batch 30: 10/400 alive
+  batch 31: 10/400 alive
+  batch 32: 12/400 alive
+  batch 33: 7/400 alive
+  batch 34: 7/400 alive
+  batch 35: 9/400 alive
+  batch 36: 9/400 alive
+  batch 37: 8/400 alive
+  batch 38: 13/400 alive
+  batch 39: 10/400 alive
+  batch 40: 13/400 alive
+  batch 41: 13/400 alive
+  batch 42: 13/400 alive
+  batch 43: 15/400 alive
+  batch 44: 11/400 alive
+  batch 45: 9/400 alive
+  batch 46: 8/314 alive
+   452 working
+== WARP chain test: 24 nodes with 4 WARP accounts
+   9 can carry WARP: US 1, GB 1, FR 1, IT 1, ES 1, AT 1, PL 1, LT 1, NO 1
+---- work/log-5.txt
+== shard 5: 18320 nodes
+   18314 accepted by sing-box
+  batch 1: 9/400 alive
+  batch 2: 8/400 alive
+  batch 3: 15/400 alive
+  batch 4: 7/400 alive
+  batch 5: 11/400 alive
+  batch 6: 11/400 alive
+  batch 7: 10/400 alive
+  batch 8: 10/400 alive
+  batch 9: 8/400 alive
+  batch 10: 13/400 alive
+  batch 11: 9/400 alive
+  batch 12: 9/400 alive
+  batch 13: 17/400 alive
+  batch 14: 11/400 alive
+  batch 15: 11/400 alive
+  batch 16: 10/400 alive
+  batch 17: 14/400 alive
+  batch 18: 12/400 alive
+  batch 19: 10/400 alive
+  batch 20: 9/400 alive
+  batch 21: 8/400 alive
+  batch 22: 8/400 alive
+  batch 23: 5/400 alive
+  batch 24: 9/400 alive
+  batch 25: 4/400 alive
+  batch 26: 12/400 alive
+  batch 27: 9/400 alive
+  batch 28: 15/400 alive
+  batch 29: 3/400 alive
+  batch 30: 8/400 alive
+  batch 31: 10/400 alive
+  batch 32: 10/400 alive
+  batch 33: 4/400 alive
+  batch 34: 9/400 alive
+  batch 35: 7/400 alive
+  batch 36: 10/400 alive
+  batch 37: 15/400 alive
+  batch 38: 12/400 alive
+  batch 39: 8/400 alive
+  batch 40: 11/400 alive
+  batch 41: 10/400 alive
+  batch 42: 5/400 alive
+  batch 43: 9/400 alive
+  batch 44: 15/400 alive
+  batch 45: 8/400 alive
+Traceback (most recent call last):
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/collect.py", line 696, in <module>
+    main()
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/collect.py", line 689, in main
+    phase_test(args.work, args.shard)
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/collect.py", line 482, in phase_test
+    alive = singbox.test(nodes, concurrency=TEST_CONCURRENCY, timeout=TEST_TIMEOUT)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/singbox.py", line 154, in test
+    base_port = _free_base(base_port, len(group))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/singbox.py", line 122, in _free_base
+    raise RuntimeError("no free port range")
+RuntimeError: no free port range
+---- work/log-6.txt
+== shard 6: 18319 nodes
+   18314 accepted by sing-box
+  batch 1: 4/400 alive
+  batch 2: 16/400 alive
+  batch 3: 9/400 alive
+  batch 4: 15/400 alive
+  batch 5: 10/400 alive
+  batch 6: 11/400 alive
+  batch 7: 9/400 alive
+  batch 8: 7/400 alive
+  batch 9: 5/400 alive
+  batch 10: 16/400 alive
+  batch 11: 8/400 alive
+  batch 12: 10/400 alive
+  batch 13: 14/400 alive
+  batch 14: 7/400 alive
+  batch 15: 9/400 alive
+  batch 16: 4/400 alive
+  batch 17: 12/400 alive
+  batch 18: 15/400 alive
+  batch 19: 9/400 alive
+  batch 20: 4/400 alive
+  batch 21: 14/400 alive
+  batch 22: 7/400 alive
+  batch 23: 13/400 alive
+  batch 24: 7/400 alive
+  batch 25: 11/400 alive
+  batch 26: 12/400 alive
+  batch 27: 11/400 alive
+  batch 28: 15/400 alive
+  batch 29: 10/400 alive
+  batch 30: 9/400 alive
+  batch 31: 15/400 alive
+  batch 32: 16/400 alive
+  batch 33: 6/400 alive
+  batch 34: 7/400 alive
+  batch 35: 6/400 alive
+  batch 36: 10/400 alive
+  batch 37: 8/400 alive
+  batch 38: 7/400 alive
+  batch 39: 7/400 alive
+  batch 40: 6/400 alive
+  batch 41: 9/400 alive
+  batch 42: 9/400 alive
+  batch 43: 9/400 alive
+  batch 44: 5/400 alive
+  batch 45: 16/400 alive
+  batch 46: 2/314 alive
+   441 working
+== WARP chain test: 24 nodes with 4 WARP accounts
+   13 can carry WARP: AR 1, DE 1, NL 1, SE 1, FR 1, CH 1, IT 1, SG 1, PL 1, AT 1, LV 1, HK 1, AL 1
+---- work/log-7.txt
+== shard 7: 18319 nodes
+   18316 accepted by sing-box
+  batch 1: 11/400 alive
+  batch 2: 8/400 alive
+  batch 3: 12/400 alive
+  batch 4: 11/400 alive
+  batch 5: 8/400 alive
+  batch 6: 9/400 alive
+  batch 7: 6/400 alive
+  batch 8: 12/400 alive
+  batch 9: 10/400 alive
+  batch 10: 16/400 alive
+  batch 11: 5/400 alive
+  batch 12: 13/400 alive
+  batch 13: 7/400 alive
+  batch 14: 6/400 alive
+  batch 15: 12/400 alive
+  batch 16: 6/400 alive
+  batch 17: 8/400 alive
+  batch 18: 10/400 alive
+  batch 19: 9/400 alive
+  batch 20: 10/400 alive
+  batch 21: 13/400 alive
+  batch 22: 6/400 alive
+  batch 23: 7/400 alive
+  batch 24: 8/400 alive
+  batch 25: 10/400 alive
+  batch 26: 19/400 alive
+  batch 27: 8/400 alive
+  batch 28: 9/400 alive
+  batch 29: 7/400 alive
+  batch 30: 15/400 alive
+  batch 31: 7/400 alive
+  batch 32: 14/400 alive
+  batch 33: 5/400 alive
+  batch 34: 11/400 alive
+  batch 35: 11/400 alive
+  batch 36: 11/400 alive
+  batch 37: 12/400 alive
+  batch 38: 15/400 alive
+  batch 39: 14/400 alive
+  batch 40: 7/400 alive
+  batch 41: 8/400 alive
+  batch 42: 10/400 alive
+  batch 43: 10/400 alive
+  batch 44: 10/400 alive
+  batch 45: 13/400 alive
+Traceback (most recent call last):
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/collect.py", line 696, in <module>
+    main()
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/collect.py", line 689, in main
+    phase_test(args.work, args.shard)
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/collect.py", line 482, in phase_test
+    alive = singbox.test(nodes, concurrency=TEST_CONCURRENCY, timeout=TEST_TIMEOUT)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/singbox.py", line 154, in test
+    base_port = _free_base(base_port, len(group))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/singbox.py", line 122, in _free_base
+    raise RuntimeError("no free port range")
+RuntimeError: no free port range
+---- work/log-8.txt
+== shard 8: 18319 nodes
+   18317 accepted by sing-box
+  batch 1: 5/400 alive
+  batch 2: 15/400 alive
+  batch 3: 16/400 alive
+  batch 4: 13/400 alive
+  batch 5: 7/400 alive
+  batch 6: 5/400 alive
+  batch 7: 16/400 alive
+  batch 8: 9/400 alive
+  batch 9: 7/400 alive
+  batch 10: 11/400 alive
+  batch 11: 9/400 alive
+  batch 12: 13/400 alive
+  batch 13: 9/400 alive
+  batch 14: 11/400 alive
+  batch 15: 11/400 alive
+  batch 16: 10/400 alive
+  batch 17: 6/400 alive
+  batch 18: 9/400 alive
+  batch 19: 10/400 alive
+  batch 20: 13/400 alive
+  batch 21: 14/400 alive
+  batch 22: 8/400 alive
+  batch 23: 5/400 alive
+  batch 24: 9/400 alive
+  batch 25: 7/400 alive
+  batch 26: 10/400 alive
+  batch 27: 9/400 alive
+  batch 28: 12/400 alive
+  batch 29: 14/400 alive
+  batch 30: 8/400 alive
+  batch 31: 10/400 alive
+  batch 32: 14/400 alive
+  batch 33: 8/400 alive
+  batch 34: 6/400 alive
+  batch 35: 4/400 alive
+  batch 36: 7/400 alive
+  batch 37: 7/400 alive
+  batch 38: 9/400 alive
+  batch 39: 12/400 alive
+  batch 40: 7/400 alive
+  batch 41: 5/400 alive
+  batch 42: 12/400 alive
+Traceback (most recent call last):
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/collect.py", line 696, in <module>
+    main()
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/collect.py", line 689, in main
+    phase_test(args.work, args.shard)
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/collect.py", line 482, in phase_test
+    alive = singbox.test(nodes, concurrency=TEST_CONCURRENCY, timeout=TEST_TIMEOUT)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/singbox.py", line 154, in test
+    base_port = _free_base(base_port, len(group))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/singbox.py", line 122, in _free_base
+    raise RuntimeError("no free port range")
+RuntimeError: no free port range
+---- work/log-9.txt
+== shard 9: 18319 nodes
+   18316 accepted by sing-box
+  batch 1: 11/400 alive
+  batch 2: 8/400 alive
+  batch 3: 8/400 alive
+  batch 4: 11/400 alive
+  batch 5: 7/400 alive
+  batch 6: 10/400 alive
+  batch 7: 6/400 alive
+  batch 8: 10/400 alive
+  batch 9: 13/400 alive
+  batch 10: 8/400 alive
+  batch 11: 11/400 alive
+  batch 12: 11/400 alive
+  batch 13: 14/400 alive
+  batch 14: 12/400 alive
+  batch 15: 10/400 alive
+  batch 16: 9/400 alive
+  batch 17: 8/400 alive
+  batch 18: 7/400 alive
+  batch 19: 11/400 alive
+  batch 20: 11/400 alive
+  batch 21: 11/400 alive
+  batch 22: 11/400 alive
+  batch 23: 10/400 alive
+  batch 24: 12/400 alive
+  batch 25: 4/400 alive
+  batch 26: 14/400 alive
+  batch 27: 12/400 alive
+  batch 28: 13/400 alive
+  batch 29: 9/400 alive
+  batch 30: 9/400 alive
+  batch 31: 10/400 alive
+  batch 32: 11/400 alive
+  batch 33: 13/400 alive
+  batch 34: 14/400 alive
+  batch 35: 12/400 alive
+  batch 36: 15/400 alive
+  batch 37: 8/400 alive
+  batch 38: 9/400 alive
+  batch 39: 14/400 alive
+  batch 40: 8/400 alive
+  batch 41: 11/400 alive
+  batch 42: 7/400 alive
+  batch 43: 11/400 alive
+  batch 44: 5/400 alive
+  batch 45: 8/400 alive
+Traceback (most recent call last):
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/collect.py", line 696, in <module>
+    main()
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/collect.py", line 689, in main
+    phase_test(args.work, args.shard)
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/collect.py", line 482, in phase_test
+    alive = singbox.test(nodes, concurrency=TEST_CONCURRENCY, timeout=TEST_TIMEOUT)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/singbox.py", line 154, in test
+    base_port = _free_base(base_port, len(group))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/singbox.py", line 122, in _free_base
+    raise RuntimeError("no free port range")
+RuntimeError: no free port range
+---- work/log-10.txt
+== shard 10: 18319 nodes
+   18315 accepted by sing-box
+  batch 1: 9/400 alive
+  batch 2: 2/400 alive
+  batch 3: 4/400 alive
+  batch 4: 13/400 alive
+  batch 5: 14/400 alive
+  batch 6: 6/400 alive
+  batch 7: 7/400 alive
+  batch 8: 8/400 alive
+  batch 9: 12/400 alive
+  batch 10: 9/400 alive
+  batch 11: 6/400 alive
+  batch 12: 11/400 alive
+  batch 13: 9/400 alive
+  batch 14: 14/400 alive
+  batch 15: 9/400 alive
+  batch 16: 4/400 alive
+  batch 17: 9/400 alive
+  batch 18: 11/400 alive
+  batch 19: 9/400 alive
+  batch 20: 6/400 alive
+  batch 21: 19/400 alive
+  batch 22: 10/400 alive
+  batch 23: 4/400 alive
+  batch 24: 14/400 alive
+  batch 25: 7/400 alive
+  batch 26: 10/400 alive
+  batch 27: 10/400 alive
+  batch 28: 11/400 alive
+  batch 29: 9/400 alive
+  batch 30: 13/400 alive
+  batch 31: 6/400 alive
+  batch 32: 11/400 alive
+  batch 33: 9/400 alive
+  batch 34: 16/400 alive
+  batch 35: 3/400 alive
+  batch 36: 9/400 alive
+  batch 37: 9/400 alive
+  batch 38: 9/400 alive
+  batch 39: 8/400 alive
+  batch 40: 9/400 alive
+  batch 41: 12/400 alive
+  batch 42: 9/400 alive
+  batch 43: 7/400 alive
+  batch 44: 2/400 alive
+  batch 45: 6/400 alive
+Traceback (most recent call last):
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/collect.py", line 696, in <module>
+    main()
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/collect.py", line 689, in main
+    phase_test(args.work, args.shard)
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/collect.py", line 482, in phase_test
+    alive = singbox.test(nodes, concurrency=TEST_CONCURRENCY, timeout=TEST_TIMEOUT)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/singbox.py", line 154, in test
+    base_port = _free_base(base_port, len(group))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Fatbo-vpn-hub/Fatbo-vpn-hub/collector/singbox.py", line 122, in _free_base
+    raise RuntimeError("no free port range")
+RuntimeError: no free port range
+---- work/log-11.txt
+== shard 11: 18319 nodes
+   18315 accepted by sing-box
+  batch 1: 14/400 alive
+  batch 2: 10/400 alive
+  batch 3: 7/400 alive
+  batch 4: 11/400 alive
+  batch 5: 8/400 alive
+  batch 6: 13/400 alive
+  batch 7: 7/400 alive
+  batch 8: 12/400 alive
+  batch 9: 6/400 alive
+  batch 10: 11/400 alive
+  batch 11: 10/400 alive
+  batch 12: 9/400 alive
+  batch 13: 12/400 alive
+  batch 14: 9/400 alive
+  batch 15: 12/400 alive
+  batch 16: 4/400 alive
+  batch 17: 12/400 alive
+  batch 18: 12/400 alive
+  batch 19: 9/400 alive
+  batch 20: 12/400 alive
+  batch 21: 11/400 alive
+  batch 22: 10/400 alive
+  batch 23: 9/400 alive
+  batch 24: 14/400 alive
+  batch 25: 11/400 alive
+  batch 26: 11/400 alive
+  batch 27: 9/400 alive
+  batch 28: 11/400 alive
+  batch 29: 9/400 alive
+  batch 30: 9/400 alive
+  batch 31: 6/400 alive
+  batch 32: 14/400 alive
+  batch 33: 11/400 alive
+  batch 34: 13/400 alive
+  batch 35: 9/400 alive
+  batch 36: 5/400 alive
+  batch 37: 13/400 alive
+  batch 38: 14/400 alive
+  batch 39: 6/400 alive
+  batch 40: 12/400 alive
+  batch 41: 10/400 alive
+  batch 42: 8/400 alive
+  batch 43: 7/400 alive
+  batch 44: 19/400 alive
+  batch 45: 11/400 alive
+  batch 46: 6/315 alive
+   468 working
+== WARP chain test: 24 nodes with 4 WARP accounts
+   9 can carry WARP: KR 1, DE 1, GB 1, BE 1, CA 1, CH 1, MX 1, CO 1, NO 1
+---- work/log-ovpn.txt
+== shard ovpn: 827 nodes
+   827 accepted by sing-box
+  batch 1: 42/100 alive
+  batch 2: 52/100 alive
+  batch 3: 59/100 alive
+  batch 4: 53/100 alive
+  batch 5: 45/100 alive
+  batch 6: 56/100 alive
+  batch 7: 52/100 alive
+  batch 8: 60/100 alive
+  batch 9: 10/27 alive
+   429 working
+== WARP chain test: 24 nodes with 4 WARP accounts
+   0 can carry WARP: 
+     448  alive-1.json
+     468  alive-11.json
+     477  alive-2.json
+     433  alive-3.json
+     452  alive-4.json
+     441  alive-6.json
+     429  alive-ovpn.json
+== IP type
+  ! ip-api: <urlopen error timed out>
+  ! ip-api: <urlopen error timed out>
+  ! ip-api: <urlopen error timed out>
+  ! ip-api: <urlopen error timed out>
+  ! ip-api: <urlopen error timed out>
+  ! ip-api: <urlopen error timed out>
+  ! ip-api: <urlopen error timed out>
+  ! ip-api: <urlopen error timed out>
+  ! ip-api: <urlopen error timed out>
+  ! ip-api: <urlopen error timed out>
+  ! ip-api: <urlopen error timed out>
+  ! ip-api: <urlopen error timed out>
+  ! ip-api: <urlopen error timed out>
