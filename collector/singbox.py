@@ -105,6 +105,7 @@ def _wait_port(port: int, timeout: float = 15) -> bool:
 def _ports_free(base: int, count: int) -> bool:
     for port in range(base, base + count):
         with socket.socket() as s:
+            s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
             try:
                 s.bind(("127.0.0.1", port))
             except OSError:
@@ -114,11 +115,17 @@ def _ports_free(base: int, count: int) -> bool:
 
 def _free_base(preferred: int, count: int) -> int:
     """Find `count` consecutive free local ports (runners sometimes have random ports taken)."""
-    base = preferred
-    while base + count < 65000:
-        if _ports_free(base, count):
-            return base
-        base += count + 7
+    # Wrap around and retry: TIME_WAIT sockets from earlier batches make
+    # bind() fail, and a shard with many batches otherwise walks past
+    # 65000 and dies with "no free port range" (seen 2026-12-30).
+    for _ in range(6):
+        base = preferred
+        while base + count < 65000:
+            if _ports_free(base, count):
+                return base
+            base += count + 7
+        preferred = 1024
+        time.sleep(5)
     raise RuntimeError("no free port range")
 
 
@@ -149,9 +156,10 @@ def test(nodes: list[dict], batch: int = 400, concurrency: int = 128, timeout: i
          retries: int = 1) -> list[dict]:
     """Return nodes that can fetch the Cloudflare trace page, annotated with country/latency."""
     alive: list[dict] = []
+    preferred = base_port
     for start in range(0, len(nodes), batch):
         group = nodes[start:start + batch]
-        base_port = _free_base(base_port, len(group))
+        base_port = _free_base(preferred, len(group))
         cfg, _, _ = _build(group, base_port)
         if log_file:
             cfg["log"] = {"level": "debug"}
